@@ -24,7 +24,7 @@ export const About: React.FC = () => {
 
           <div className="about-card">
             <p className="about-bio-text">
-              My interest in design goes beyond interfaces. I'm fascinated by human behaviour, how people make decisions and how seemingly small design choices influence their experiences.
+              My interest goes beyond interfaces. I'm fascinated by human behavior, how people make decisions, and how small design choices shape their experiences.
             </p>
             <p className="about-bio-text">
               Outside work, you'll often find me admiring architecture, capturing photographs or getting lost in a good story.
@@ -33,7 +33,7 @@ export const About: React.FC = () => {
               I enjoy noticing the things that often go unnoticed.
             </p>
             <a href={routes.about} className="about-link">
-              <span>A little more about me</span>
+              <span>More about me</span>
               <ArrowUpRight size={16} />
             </a>
           </div>

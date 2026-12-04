@@ -27,15 +27,15 @@ const principles: Principle[] = [
     title: 'Different roles. Different languages. One system.',
     text: 'Rather than treating each banking dashboard as an isolated experience, I worked with shared interface patterns that accommodate different operational needs and reading directions.',
     link: routes.enterpriseBanking,
-    linkLabel: 'Explore banking architecture'
+    linkLabel: 'Explore banking patterns'
   },
   {
     id: 'ai',
     icon: <Code2 size={20} aria-hidden="true" />,
     title: "Losing connectivity shouldn't mean losing progress.",
-    text: 'I designed field-testing states that account for interrupted connectivity, helping users understand what has been saved and what still needs to sync.',
-    link: routes.agtechStripTest,
-    linkLabel: 'Explore field-testing workflows'
+    text: 'When the connection drops, field agents can see which results are saved on their device and which still need to sync.',
+    link: routes.fieldQualityTest,
+    linkLabel: 'Explore Field Quality Test'
   }
 ];
 
@@ -61,7 +61,7 @@ export const Philosophy: React.FC = () => {
                 <h3 className="philosophy-card-title">{principle.title}</h3>
                 <p className="philosophy-card-text">{principle.text}</p>
                 <div className="philosophy-tags">
-                  <a href={principle.link} className="philosophy-tag">{principle.linkLabel} ↗</a>
+                  <a href={principle.link} className="philosophy-tag">{principle.linkLabel}</a>
                 </div>
               </div>
             </div>

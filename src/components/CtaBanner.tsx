@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import './CtaBanner.css';
 
 export const CtaBanner: React.FC = () => {
@@ -12,11 +11,10 @@ export const CtaBanner: React.FC = () => {
             Found a problem worth untangling?
           </h2>
           <span className="cta-subtitle">
-            I'd love to work with people who are curious, thoughtful and interested in making complex things work better.
+            If you're working on something complex, I'd like to hear about it.
           </span>
           <a href="mailto:hello@nivethux.com" className="btn-cta-main">
-            <span>Get in touch</span>
-            <ArrowUpRight size={18} />
+            <span>Tell me about it</span>
           </a>
         </div>
       </div>

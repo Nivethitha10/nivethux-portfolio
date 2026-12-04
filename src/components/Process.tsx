@@ -11,7 +11,7 @@ const steps: Step[] = [
   {
     number: '01',
     title: 'Building for consistency',
-    text: 'Extended an existing design system with Figma variables and tokens for colour, typography, spacing, radius and shadows.'
+    text: 'Extended an existing design system with Figma variables and tokens for color, typography, spacing, and shadows.'
   },
   {
     number: '02',
@@ -21,7 +21,7 @@ const steps: Step[] = [
   {
     number: '03',
     title: 'Exploring through code',
-    text: "Using AI-assisted development to turn design ideas into functional web experiences — including the portfolio you're exploring right now."
+    text: 'Using AI-assisted development to turn design ideas into functional web experiences, including this portfolio.'
   }
 ];
 

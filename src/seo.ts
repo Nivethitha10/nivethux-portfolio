@@ -44,10 +44,10 @@ const pageMetadata: Record<string, PageMetadata> = {
     description: 'Explore Nivethitha’s warehouse UX design for material movement: scan-first workflows, error recovery, and rugged Zebra handhelds for factory teams.',
     canonicalPath: routes.warehouseOperations,
   },
-  [routes.agtechStripTest]: {
-    title: 'Agricultural Field Testing App UX Case Study | NivethUX',
+  [routes.fieldQualityTest]: {
+    title: 'Field Quality Test UX Case Study | NivethUX',
     description: 'A field-testing app UX case study by Nivethitha: plot verification, potato quality samples, offline recovery, and traceable reports for field agents.',
-    canonicalPath: routes.agtechStripTest,
+    canonicalPath: routes.fieldQualityTest,
   },
   [routes.golfApp]: {
     title: 'AI Golf Concierge App Design Case Study | NivethUX',

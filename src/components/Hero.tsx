@@ -17,13 +17,10 @@ export const Hero: React.FC = () => {
               Untangling complex systems, one interaction at a time.
             </h1>
             <p className="hero-description">
-              I’m Nivethitha, a <strong>Product Designer</strong> working across enterprise platforms, operational workflows and applications built for real-world constraints.
-            </p>
-            <p className="hero-description">
-              I design not just what users see, but how products behave, respond and recover.
+              I'm Nivethitha. I design enterprise platforms, warehouse handhelds and field apps, where connectivity drops, scans fail and interfaces have to work in two languages.
             </p>
             <a href="#work" className="hero-cta">
-              <span>Explore my work</span>
+              <span>View my work</span>
               <span className="hero-cta-arrow">
                 <ArrowDownRight size={18} />
               </span>

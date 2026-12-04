@@ -31,7 +31,7 @@ const overviewScreens = ['Route', 'Start', 'Location', 'Sample', 'Camera', 'Offl
 
 function Device({ image, caption, className = '' }: { image: number; caption?: string; className?: string }) {
   return <figure className={`p3-device-story ${className}`}>
-    <div className="p3-device"><img src={screen(image)} alt={`${caption || 'Strip Test'} app screen`} /></div>
+    <div className="p3-device"><img src={screen(image)} alt={`${caption || 'Field Quality Test'} app screen`} /></div>
     {caption && <figcaption>{caption}</figcaption>}
   </figure>;
 }
@@ -44,7 +44,7 @@ export const Project3: React.FC = () => <main className="project3-page" id="proj
   <section className="p3-hero">
     <div className="p3-hero-inner">
       <div className="p3-hero-copy">
-        <h1>Strip Test</h1>
+        <h1>Field Quality Test</h1>
         <p>An agricultural field-testing app UX case study: I designed a mobile workflow for agents to verify plots, capture potato quality samples, and recover offline.</p>
         <div className="p3-tags"><span>Product design</span><span>Mobile workflow</span><span>Field operations</span></div>
         <div className="p3-hero-meta"><div><small>Role</small><b>Lead product designer</b></div><div><small>Focus</small><b>Field capture &amp; recovery</b></div><div><small>Platform</small><b>Android mobile</b></div></div>

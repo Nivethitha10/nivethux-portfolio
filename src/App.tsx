@@ -143,7 +143,7 @@ export function App({ initialPath }: { initialPath: string }) {
     : pathname === routes.contactThankYou ? <ContactSentPage />
     : pathname === routes.enterpriseBanking ? <Project1 />
     : pathname === routes.warehouseOperations ? <WarehouseFigma />
-    : pathname === routes.agtechStripTest ? <Project3 />
+    : pathname === routes.fieldQualityTest ? <Project3 />
     : pathname === routes.golfApp ? <GolfProject />
     : pathname === routes.siteAssets ? <SiteAssetsPage />
     : pathname === routes.home ? (

@@ -51,7 +51,7 @@
 }
 
 .hero-description strong {
-  color: #0f172a;
+  color: var(--text-title);
   font-weight: 600;
 }
 

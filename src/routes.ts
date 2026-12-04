@@ -6,7 +6,7 @@ export const routes = {
   contactThankYou: '/contact/thank-you',
   enterpriseBanking: '/enterprise-banking-platform',
   warehouseOperations: '/warehouse-operations-material-movement',
-  agtechStripTest: '/agtech-strip-test-field-quality',
+  fieldQualityTest: '/field-quality-test',
   golfApp: '/golf-app-ai-concierge',
   siteAssets: '/site-assets',
 } as const;

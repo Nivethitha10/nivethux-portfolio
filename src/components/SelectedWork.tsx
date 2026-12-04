@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import { routes } from '../routes';
 import './SelectedWork.css';
 
@@ -37,9 +36,9 @@ const projects: Project[] = [
     image: '/assets/project-strip-test.png',
     tags: 'AgTech · Mobile application',
     number: '03',
-    title: 'Strip Test',
-    description: 'Guiding agricultural field agents through location verification, sample collection and reporting while accounting for unreliable connectivity.',
-    link: routes.agtechStripTest
+    title: 'Field Quality Test',
+    description: 'Guiding agricultural field agents through location verification, sample collection, and reporting in areas with unreliable connectivity.',
+    link: routes.fieldQualityTest
   }
 ];
 
@@ -51,11 +50,10 @@ export const SelectedWork: React.FC = () => {
           <div className="selected-work-header-left">
             <span className="eyebrow">SELECTED WORK</span>
             <h2 className="selected-work-title">Following the thread.</h2>
-            <p>From warehouse floors to banking platforms and agricultural fields — a selection of the problems I've worked on.</p>
+            <p>My work takes me from warehouse floors to banking platforms and agricultural fields.</p>
           </div>
           <a href={routes.work} className="btn-explore-all">
             <span>See more</span>
-            <ArrowUpRight size={16} />
           </a>
         </div>
 
@@ -77,10 +75,7 @@ export const SelectedWork: React.FC = () => {
                 </div>
                 <h3 className="project-title">{project.title}</h3>
                 <p className="project-description">{project.description}</p>
-                <span className="project-card-cta">
-                  View case study
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </span>
+                <span className="project-card-cta">View case study</span>
               </div>
             </a>
           ))}

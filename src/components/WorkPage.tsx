@@ -38,13 +38,13 @@ const projects: WorkProject[] = [
   },
   {
     number: '03',
-    title: 'Strip Test',
+    title: 'Field Quality Test',
     category: 'AgTech · Field data capture · Mobile',
     description: 'Helping farmers and agronomists score field quality in minutes — guided sampling, offline-first, built for the field, not the office.',
     focus: 'Offline-first · Multilingual · Guided data capture',
     image: '/assets/project-strip-test.png',
     imageAlt: 'Agricultural field testing dashboard shown on a mobile phone',
-    href: routes.agtechStripTest,
+    href: routes.fieldQualityTest,
   },
   {
     number: '04',

@@ -163,9 +163,6 @@
 }
 
 .project-card-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   align-self: flex-start;
   margin-top: auto;
   padding-top: 8px;
