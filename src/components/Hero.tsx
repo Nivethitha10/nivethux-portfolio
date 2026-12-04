@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowDownRight } from 'lucide-react';
 import { SpotlightAvatar } from './SpotlightAvatar';
 import './Hero.css';
 
@@ -11,18 +11,21 @@ export const Hero: React.FC = () => {
           {/* Left Column */}
           <div className="hero-content">
             <span className="eyebrow hero-eyebrow">
-              PRODUCT DESIGNER · ENTERPRISE UX · AI-Assisted Development
+              PRODUCT DESIGNER · 5 YEARS OF EXPERIENCE
             </span>
             <h1 className="hero-title">
               Untangling complex systems, one interaction at a time.
             </h1>
             <p className="hero-description">
-              I'm Nivethitha, a <strong>Product Designer</strong> with 5 years of experience. Connecting people, systems and technology through thoughtful design.
+              I’m Nivethitha, a <strong>Product Designer</strong> working across enterprise platforms, operational workflows and applications built for real-world constraints.
+            </p>
+            <p className="hero-description">
+              I design not just what users see, but how products behave, respond and recover.
             </p>
             <a href="#work" className="hero-cta">
-              <span>View Selected Work</span>
+              <span>Explore my work</span>
               <span className="hero-cta-arrow">
-                <ArrowRight size={18} />
+                <ArrowDownRight size={18} />
               </span>
             </a>
           </div>

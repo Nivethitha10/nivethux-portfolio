@@ -1,5 +1,6 @@
 import React from 'react';
 import { Code2, Network, Workflow } from 'lucide-react';
+import { routes } from '../routes';
 import './Philosophy.css';
 
 interface Principle {
@@ -7,30 +8,34 @@ interface Principle {
   icon: React.ReactNode;
   title: string;
   text: string;
-  tags: string[];
+  link: string;
+  linkLabel: string;
 }
 
 const principles: Principle[] = [
   {
     id: 'workflows',
     icon: <Workflow size={20} aria-hidden="true" />,
-    title: 'Enterprise product design',
-    text: 'Complex workflows, operational tools and data-heavy applications designed around real-world needs.',
-    tags: ['Role-based systems', 'Operational workflows', 'Information architecture']
+    title: "A successful scan isn't always a valid operation.",
+    text: 'Recognizing a barcode is only the first step. I designed validation states that distinguish successful scans from valid operations and guide users when something goes wrong.',
+    link: routes.warehouseOperations,
+    linkLabel: 'Explore warehouse workflows'
   },
   {
     id: 'systems',
     icon: <Network size={20} aria-hidden="true" />,
-    title: 'Systems thinking',
-    text: 'Designing the logic behind the interface — how states, permissions, validation and patterns work together.',
-    tags: ['Interaction logic', 'Design systems', 'State management']
+    title: 'Different roles. Different languages. One system.',
+    text: 'Rather than treating each banking dashboard as an isolated experience, I worked with shared interface patterns that accommodate different operational needs and reading directions.',
+    link: routes.enterpriseBanking,
+    linkLabel: 'Explore banking architecture'
   },
   {
     id: 'ai',
     icon: <Code2 size={20} aria-hidden="true" />,
-    title: 'AI-assisted design & development',
-    text: 'Turning design ideas into functional experiences through AI-assisted prototyping and implementation.',
-    tags: ['AI-assisted prototyping', 'Figma-to-code', 'Frontend implementation']
+    title: "Losing connectivity shouldn't mean losing progress.",
+    text: 'I designed field-testing states that account for interrupted connectivity, helping users understand what has been saved and what still needs to sync.',
+    link: routes.agtechStripTest,
+    linkLabel: 'Explore field-testing workflows'
   }
 ];
 
@@ -39,10 +44,10 @@ export const Philosophy: React.FC = () => {
     <section id="philosophy" className="philosophy-section">
       <div className="container">
         <div className="philosophy-header">
-          <span className="eyebrow">WHAT I DESIGN</span>
-          <h2 className="philosophy-title">I design for complexity.</h2>
+          <span className="eyebrow">THINKING THROUGH DESIGN</span>
+          <h2 className="philosophy-title">The decisions behind the interface.</h2>
           <p className="philosophy-subtitle">
-            Connecting people, systems and technology through thoughtful design.
+            A closer look at the reasoning behind some of my work.
           </p>
         </div>
 
@@ -56,9 +61,7 @@ export const Philosophy: React.FC = () => {
                 <h3 className="philosophy-card-title">{principle.title}</h3>
                 <p className="philosophy-card-text">{principle.text}</p>
                 <div className="philosophy-tags">
-                  {principle.tags.map((tag) => (
-                    <span key={tag} className="philosophy-tag">{tag}</span>
-                  ))}
+                  <a href={principle.link} className="philosophy-tag">{principle.linkLabel} ↗</a>
                 </div>
               </div>
             </div>

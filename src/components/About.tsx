@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { routes } from '../routes';
 import './About.css';
 
@@ -8,7 +8,7 @@ export const About: React.FC = () => {
     <section id="about" className="about-section">
       <div className="container">
         <div className="about-header">
-          <span className="eyebrow">MEET THE DESIGNER</span>
+          <span className="eyebrow">THE PERSON BEHIND THE PIXELS</span>
           <h2 className="about-title">Nivethitha</h2>
         </div>
 
@@ -24,11 +24,17 @@ export const About: React.FC = () => {
 
           <div className="about-card">
             <p className="about-bio-text">
-              I find the threads between users, technology, and business needs. My work centers on taking highly ambiguous, data-dense workflows and turning them into straightforward, reliable experiences. I believe good UX is not just about making interfaces beautiful, but making deep technical systems genuinely accessible and clear.
+              My interest in design goes beyond interfaces. I'm fascinated by human behaviour, how people make decisions and how seemingly small design choices influence their experiences.
+            </p>
+            <p className="about-bio-text">
+              Outside work, you'll often find me admiring architecture, capturing photographs or getting lost in a good story.
+            </p>
+            <p className="about-bio-text">
+              I enjoy noticing the things that often go unnoticed.
             </p>
             <a href={routes.about} className="about-link">
-              <span>Learn More About My Story</span>
-              <ArrowRight size={16} />
+              <span>A little more about me</span>
+              <ArrowUpRight size={16} />
             </a>
           </div>
         </div>

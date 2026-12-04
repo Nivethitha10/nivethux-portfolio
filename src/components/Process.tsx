@@ -10,28 +10,18 @@ interface Step {
 const steps: Step[] = [
   {
     number: '01',
-    title: 'Understand',
-    text: "Learn who the people are, what they're trying to get done, and what gets in their way, before suggesting solutions."
+    title: 'Building for consistency',
+    text: 'Extended an existing design system with Figma variables and tokens for colour, typography, spacing, radius and shadows.'
   },
   {
     number: '02',
-    title: 'Model',
-    text: "Map the roles, states, relationships, and constraints behind the interaction, so the system's structure is visible."
+    title: 'Designing for implementation',
+    text: 'Worked with developers to translate scanning behaviour, validation rules and recovery states into functional warehouse experiences.'
   },
   {
     number: '03',
-    title: 'Simplify',
-    text: 'Remove noise and ambiguity so the right action is obvious and the next step is clear.'
-  },
-  {
-    number: '04',
-    title: 'Validate',
-    text: 'Test beyond the happy path: edge cases, permissions, hardware limits, and real-world conditions.'
-  },
-  {
-    number: '05',
-    title: 'Systematize',
-    text: 'Turn project-specific solutions into reusable patterns, components, and documentation that outlast the project.'
+    title: 'Exploring through code',
+    text: "Using AI-assisted development to turn design ideas into functional web experiences — including the portfolio you're exploring right now."
   }
 ];
 
@@ -40,8 +30,8 @@ export const Process: React.FC = () => {
     <section id="process" className="process-section">
       <div className="container">
         <div className="process-header">
-          <span className="eyebrow">HOW I WORK</span>
-          <h2 className="process-title">From ambiguity to clarity.</h2>
+          <span className="eyebrow">BEYOND THE INTERFACE</span>
+          <h2 className="process-title">From design decisions to working products.</h2>
         </div>
 
         <div className="process-grid">

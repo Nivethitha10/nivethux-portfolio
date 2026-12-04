@@ -43,8 +43,7 @@
 }
 
 .hero-description {
-  width: 288px;
-  max-width: none;
+  width: min(100%, 460px);
   margin: 0;
   color: #64748b;
   font-size: 18px;
@@ -54,6 +53,10 @@
 .hero-description strong {
   color: #0f172a;
   font-weight: 600;
+}
+
+.hero-description + .hero-description {
+  margin-top: 12px;
 }
 
 .hero-cta {

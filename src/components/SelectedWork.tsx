@@ -17,28 +17,28 @@ const projects: Project[] = [
   {
     id: 'inventory',
     image: '/assets/project-warehouse.png',
-    tags: 'MANUFACTURING · WAREHOUSE OPS · ZEBRA HANDHELD',
+    tags: 'Manufacturing · Handheld application',
     number: '01',
     title: 'Warehouse Operations & Material Movement',
-    description: 'State-driven scanning workflows for line workers — moving, tracking, and dispatching material with zero room for error.',
+    description: 'Designing scan-first workflows for warehouse operators, with a focus on validation, error recovery and consistent interactions across Zebra handheld devices.',
     link: routes.warehouseOperations
   },
   {
     id: 'financial',
     image: '/assets/project-banking.png',
-    tags: 'FINTECH · ENTERPRISE · COMPLEX DATA',
+    tags: 'Fintech · Enterprise platform',
     number: '02',
     title: 'Enterprise Banking Platform',
-    description: 'Designing role-based financial workflows for complex monitoring and transaction operations. Turning dense data into clear, decision-ready experiences.',
+    description: 'Structuring complex financial information into role-specific dashboards, supported by shared interface patterns across English and Arabic experiences.',
     link: routes.enterpriseBanking
   },
   {
     id: 'strip-test',
     image: '/assets/project-strip-test.png',
-    tags: 'AGTECH · FIELD DATA · MOBILE',
+    tags: 'AgTech · Mobile application',
     number: '03',
     title: 'Strip Test',
-    description: 'Helping farmers and agronomists score field quality in minutes — guided sampling built for the field, not the office.',
+    description: 'Guiding agricultural field agents through location verification, sample collection and reporting while accounting for unreliable connectivity.',
     link: routes.agtechStripTest
   }
 ];
@@ -51,6 +51,7 @@ export const SelectedWork: React.FC = () => {
           <div className="selected-work-header-left">
             <span className="eyebrow">SELECTED WORK</span>
             <h2 className="selected-work-title">Following the thread.</h2>
+            <p>From warehouse floors to banking platforms and agricultural fields — a selection of the problems I've worked on.</p>
           </div>
           <a href={routes.work} className="btn-explore-all">
             <span>See more</span>
@@ -76,6 +77,10 @@ export const SelectedWork: React.FC = () => {
                 </div>
                 <h3 className="project-title">{project.title}</h3>
                 <p className="project-description">{project.description}</p>
+                <span className="project-card-cta">
+                  View case study
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </span>
               </div>
             </a>
           ))}
