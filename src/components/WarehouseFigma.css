@@ -46,8 +46,7 @@
   flex: none;
 }
 
-.case-study [data-name="Figcaption:margin"] p,
-.case-study [data-node-id="233:3698"] {
+.case-study [data-name="Figcaption:margin"] p {
   white-space: normal;
 }
 

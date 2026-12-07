@@ -19,8 +19,6 @@ const imgImage01HighSpeedLoading = `${assetPathPrefix}/8738e.png`;
 const imgImage02VerifyShipment = `${assetPathPrefix}/c3c25.png`;
 const imgImage03HoldToCloseAction = `${assetPathPrefix}/0161e.png`;
 const imgImage04RouteGuardBlock = `${assetPathPrefix}/6918f.png`;
-const imgFigmaVariableCollectionsOriginalEvidence = `${assetPathPrefix}/2f416.png`;
-const imgClientCollaborationFeedbackOriginalEvidence = `${assetPathPrefix}/5a249.png`;
 const imgImage = `${assetPathPrefix}/244fe.png`;
 const imgImage1 = `${assetPathPrefix}/13e56.png`;
 const imgImage2 = `${assetPathPrefix}/fffc8.png`;
@@ -905,132 +903,6 @@ export function WarehouseFigma() {
                 </div>
                 <div
                   className="content-stretch flex flex-col items-start pt-[64px] relative shrink-0 w-full"
-                  data-node-id="233:3695"
-                  data-name="Container:margin"
-                >
-                  <div
-                    className="bg-[#f8fafc] border border-[#e2e8f0] border-solid content-stretch flex flex-col items-start p-[28px] relative rounded-[12px] shrink-0 w-full"
-                    data-node-id="233:3696"
-                    data-name="Container"
-                  >
-                    <div
-                      className="content-stretch flex flex-col items-start relative shrink-0 w-full"
-                      data-node-id="233:3697"
-                      data-name="Heading 3"
-                    >
-                      <p
-                        className="[word-break:break-word] font-['Geist:SemiBold'] font-semibold leading-[28px] relative shrink-0 text-[#0f172a] text-[20px] whitespace-nowrap"
-                        data-node-id="233:3698"
-                      >
-                        Three of the eight workflows I designed are explored below.
-                      </p>
-                    </div>
-                    <div
-                      className="content-stretch flex flex-col items-start pt-[24px] relative shrink-0 w-full"
-                      data-node-id="233:3699"
-                      data-name="Container:margin"
-                    >
-                      <div
-                        className="content-stretch flex gap-[40px] items-center relative shrink-0 w-full"
-                        data-node-id="233:3700"
-                        data-name="Container"
-                      >
-                        <div
-                          className="content-stretch flex flex-col gap-[7px] h-[51px] items-start relative shrink-0 w-[327.328px]"
-                          data-node-id="233:3701"
-                          data-name="Article"
-                        >
-                          <div
-                            className="content-stretch flex flex-col items-start relative shrink-0 w-full"
-                            data-node-id="233:3702"
-                            data-name="Bold Text"
-                          >
-                            <p
-                              className="[word-break:break-word] font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#475569] text-[16px] whitespace-nowrap"
-                              data-node-id="233:3703"
-                            >
-                              01 — Preserial Stock Creation
-                            </p>
-                          </div>
-                          <div
-                            className="content-stretch flex flex-col items-start relative shrink-0 w-full"
-                            data-node-id="233:3704"
-                            data-name="Paragraph"
-                          >
-                            <p
-                              className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[#64748b] text-[14px] whitespace-nowrap"
-                              data-node-id="233:3705"
-                            >
-                              Serial label generation, printing and verification.
-                            </p>
-                          </div>
-                        </div>
-                        <div
-                          className="content-stretch flex flex-col gap-[7px] h-[51px] items-start relative shrink-0 w-[327.336px]"
-                          data-node-id="233:3706"
-                          data-name="Article"
-                        >
-                          <div
-                            className="content-stretch flex flex-col items-start relative shrink-0 w-full"
-                            data-node-id="233:3707"
-                            data-name="Bold Text"
-                          >
-                            <p
-                              className="[word-break:break-word] font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#475569] text-[16px] whitespace-nowrap"
-                              data-node-id="233:3708"
-                            >
-                              02 - Kanban Classic
-                            </p>
-                          </div>
-                          <div
-                            className="content-stretch flex flex-col items-start relative shrink-0 w-full"
-                            data-node-id="233:3709"
-                            data-name="Paragraph"
-                          >
-                            <p
-                              className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[#64748b] text-[14px] whitespace-nowrap"
-                              data-node-id="233:3710"
-                            >
-                              Production-line material replenishment.
-                            </p>
-                          </div>
-                        </div>
-                        <div
-                          className="content-stretch flex flex-col gap-[7px] h-[51px] items-start relative shrink-0 w-[327.336px]"
-                          data-node-id="233:3711"
-                          data-name="Article"
-                        >
-                          <div
-                            className="content-stretch flex flex-col items-start relative shrink-0 w-full"
-                            data-node-id="233:3712"
-                            data-name="Bold Text"
-                          >
-                            <p
-                              className="[word-break:break-word] font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#475569] text-[16px] whitespace-nowrap"
-                              data-node-id="233:3713"
-                            >
-                              03 - Close Truck
-                            </p>
-                          </div>
-                          <div
-                            className="content-stretch flex flex-col items-start relative shrink-0 w-full"
-                            data-node-id="233:3714"
-                            data-name="Paragraph"
-                          >
-                            <p
-                              className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[#64748b] text-[14px] whitespace-nowrap"
-                              data-node-id="233:3715"
-                            >
-                              Outbound shipment verification and closure.
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div
-                  className="content-stretch flex flex-col items-start pt-[64px] relative shrink-0 w-full"
                   data-node-id="233:3716"
                   data-name="Container:margin"
                 >
@@ -1053,40 +925,22 @@ export function WarehouseFigma() {
               data-node-id="233:3719"
               data-name="Container"
             >
-              <div
-                className="h-[24px] relative shrink-0 w-full"
-                data-node-id="233:3720"
-                data-name="Container"
+              <h2
+                className="font-['Geist:SemiBold'] font-semibold leading-[40px] relative shrink-0 text-[#0f172a] text-[32px] tracking-[-0.64px]"
+                data-node-id="233:3723"
               >
-                <p
-                  className="[word-break:break-word] absolute font-['Geist:SemiBold'] font-[650] leading-[18px] left-0 text-[#2563eb] text-[14px] top-[3.5px] tracking-[2.8px] uppercase whitespace-nowrap"
-                  data-node-id="233:3721"
-                >
-                  Understanding the operations
-                </p>
-              </div>
-              <div
-                className="content-stretch flex flex-col items-start pt-[18px] relative shrink-0 w-full"
-                data-node-id="233:3722"
-                data-name="Heading 2"
-              >
-                <p
-                  className="[word-break:break-word] font-['Geist:SemiBold'] font-semibold leading-[40px] relative shrink-0 text-[#0f172a] text-[32px] tracking-[-0.64px] whitespace-nowrap"
-                  data-node-id="233:3723"
-                >
-                  Three workflows across the material lifecycle.
-                </p>
-              </div>
+                Three workflows across the material lifecycle
+              </h2>
               <div
                 className="content-stretch flex flex-col items-start pt-[12px] relative shrink-0"
                 data-node-id="233:3724"
                 data-name="Paragraph:margin"
               >
                 <p
-                  className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[24px] relative shrink-0 text-[#475569] text-[16px] w-[940px]"
+                  className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[24px] relative shrink-0 text-[#475569] text-[16px] max-w-[940px]"
                   data-node-id="233:3725"
                 >
-                  Each operation involves different tasks, dependencies and consequences, requiring interfaces that respond to its specific operational needs.
+                  Of the eight workflows I designed, these three show how materials move from inventory preparation through production replenishment to outbound dispatch.
                 </p>
               </div>
               <div
@@ -2399,245 +2253,6 @@ export function WarehouseFigma() {
           </div>
           <div
             className="bg-white content-stretch flex flex-col items-center relative shrink-0 w-full"
-            data-node-id="233:4083"
-            data-name="Section"
-          >
-            <div
-              className="content-stretch flex flex-col items-start pb-[80px] pt-[20px] relative shrink-0 w-[1120px]"
-              data-node-id="233:4084"
-              data-name="Container"
-            >
-              <div
-                className="bg-[#e2e8f0] h-px relative shrink-0 w-full"
-                data-node-id="233:4085"
-                data-name="Container"
-              />
-              <div
-                className="content-stretch flex flex-col h-[76px] items-start pt-[34px] relative shrink-0 w-[1120px]"
-                data-node-id="233:4086"
-                data-name="Heading 2"
-              >
-                <p
-                  className="[word-break:break-word] font-['Geist:SemiBold'] font-[650] leading-[42px] relative shrink-0 text-[#0f172a] text-[32px] tracking-[-0.64px] whitespace-nowrap"
-                  data-node-id="233:4087"
-                >
-                  Shared interaction patterns
-                </p>
-              </div>
-              <div
-                className="[word-break:break-word] content-stretch flex flex-col font-['Geist:Regular'] font-normal gap-[15px] items-start leading-[24px] pt-[20px] relative shrink-0 text-[#475569] text-[16px] w-full"
-                data-node-id="233:4088"
-                data-name="Paragraph:margin"
-              >
-                <p className="relative shrink-0 w-full" data-node-id="233:4089">
-                  Different operations. Consistent system behaviour.
-                </p>
-                <p className="relative shrink-0 w-full" data-node-id="233:4090">
-                  Across the workflows, I applied recurring interaction patterns to support consistent feedback, validation and recovery.
-                </p>
-              </div>
-              <div
-                className="content-stretch flex flex-col items-start pt-[36px] relative shrink-0 w-full"
-                data-node-id="233:4091"
-                data-name="Container:margin"
-              >
-                <div
-                  className="gap-x-[16px] gap-y-[16px] grid grid-cols-[__552px_552px] grid-rows-[__200px_200px] relative shrink-0 w-full"
-                  data-node-id="233:4092"
-                  data-name="Container"
-                >
-                  <div
-                    className="bg-white border border-[#e2e8f0] border-solid col-1 content-stretch flex flex-col items-start justify-self-stretch min-h-[200px] px-[28px] py-[24px] relative rounded-[10px] row-1 self-stretch shrink-0"
-                    data-node-id="233:4093"
-                    data-name="Article"
-                  >
-                    <div
-                      className="content-stretch flex gap-[10px] h-[16.5px] items-center relative shrink-0 w-full"
-                      data-node-id="233:4094"
-                      data-name="Text"
-                    >
-                      <div
-                        className="bg-[#3b82f6] relative rounded-[4px] shrink-0 size-[8px]"
-                        data-node-id="233:4095"
-                        data-name="Italic Text"
-                      />
-                      <p
-                        className="[word-break:break-word] font-['Geist:SemiBold'] font-[650] leading-[16.5px] relative shrink-0 text-[#475569] text-[11px] tracking-[1.1px] uppercase whitespace-nowrap"
-                        data-node-id="233:4096"
-                      >
-                        Scan-first interaction
-                      </p>
-                    </div>
-                    <div
-                      className="content-stretch flex flex-col h-[42px] items-start pt-[16px] relative shrink-0 w-[494px]"
-                      data-node-id="233:4097"
-                      data-name="Heading 3"
-                    >
-                      <p
-                        className="[word-break:break-word] font-['Geist:SemiBold'] font-semibold leading-[26px] relative shrink-0 text-[#0f172a] text-[19px] whitespace-nowrap"
-                        data-node-id="233:4098"
-                      >
-                        Reducing Manual Input During Warehouse Operations
-                      </p>
-                    </div>
-                    <div
-                      className="content-stretch flex flex-col items-start pt-[8px] relative shrink-0 w-full"
-                      data-node-id="233:4099"
-                      data-name="Paragraph"
-                    >
-                      <p
-                        className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[21px] relative shrink-0 text-[#64748b] text-[14px] w-[494px]"
-                        data-node-id="233:4100"
-                      >
-                        Use barcode capture as the primary input for operational identifiers.
-                      </p>
-                    </div>
-                  </div>
-                  <div
-                    className="bg-white border border-[#e2e8f0] border-solid col-2 content-stretch flex flex-col items-start justify-self-stretch min-h-[200px] px-[28px] py-[24px] relative rounded-[10px] row-1 self-stretch shrink-0"
-                    data-node-id="233:4101"
-                    data-name="Article"
-                  >
-                    <div
-                      className="content-stretch flex gap-[10px] h-[16.5px] items-center relative shrink-0 w-full"
-                      data-node-id="233:4102"
-                      data-name="Text"
-                    >
-                      <div
-                        className="bg-[#ef4444] relative rounded-[4px] shrink-0 size-[8px]"
-                        data-node-id="233:4103"
-                        data-name="Italic Text"
-                      />
-                      <p
-                        className="[word-break:break-word] font-['Geist:SemiBold'] font-[650] leading-[16.5px] relative shrink-0 text-[#475569] text-[11px] tracking-[1.1px] uppercase whitespace-nowrap"
-                        data-node-id="233:4104"
-                      >
-                        Validation states
-                      </p>
-                    </div>
-                    <div
-                      className="content-stretch flex flex-col items-start pt-[16px] relative shrink-0 w-[494px]"
-                      data-node-id="233:4105"
-                      data-name="Heading 3"
-                    >
-                      <p
-                        className="[word-break:break-word] font-['Geist:SemiBold'] font-semibold leading-[26px] relative shrink-0 text-[#0f172a] text-[19px] w-full"
-                        data-node-id="233:4106"
-                      >
-                        Distinguishing successful actions from blocked operations
-                      </p>
-                    </div>
-                    <div
-                      className="content-stretch flex flex-col items-start pt-[8px] relative shrink-0 w-full"
-                      data-node-id="233:4107"
-                      data-name="Paragraph"
-                    >
-                      <p
-                        className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[21px] relative shrink-0 text-[#64748b] text-[14px] w-[494px]"
-                        data-node-id="233:4108"
-                      >
-                        Distinguish successful barcode capture from successful operational completion.
-                      </p>
-                    </div>
-                  </div>
-                  <div
-                    className="bg-white border border-[#e2e8f0] border-solid col-1 content-stretch flex flex-col items-start justify-self-stretch min-h-[200px] px-[28px] py-[24px] relative rounded-[10px] row-2 self-stretch shrink-0"
-                    data-node-id="233:4109"
-                    data-name="Article"
-                  >
-                    <div
-                      className="content-stretch flex gap-[10px] h-[16.5px] items-center relative shrink-0 w-full"
-                      data-node-id="233:4110"
-                      data-name="Text"
-                    >
-                      <div
-                        className="bg-[#f59e0b] relative rounded-[4px] shrink-0 size-[8px]"
-                        data-node-id="233:4111"
-                        data-name="Italic Text"
-                      />
-                      <p
-                        className="[word-break:break-word] font-['Geist:SemiBold'] font-[650] leading-[16.5px] relative shrink-0 text-[#475569] text-[11px] tracking-[1.1px] uppercase whitespace-nowrap"
-                        data-node-id="233:4112"
-                      >Prevention and recovery</p>
-                    </div>
-                    <div
-                      className="content-stretch flex flex-col h-[42px] items-start pt-[16px] relative shrink-0 w-[494px]"
-                      data-node-id="233:4113"
-                      data-name="Heading 3"
-                    >
-                      <p
-                        className="[word-break:break-word] font-['Geist:SemiBold'] font-semibold leading-[26px] relative shrink-0 text-[#0f172a] text-[19px] whitespace-nowrap"
-                        data-node-id="233:4114"
-                      >
-                        Making operational errors visible and actionable
-                      </p>
-                    </div>
-                    <div
-                      className="content-stretch flex flex-col items-start pt-[8px] relative shrink-0 w-full"
-                      data-node-id="233:4115"
-                      data-name="Paragraph"
-                    >
-                      <p
-                        className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[21px] relative shrink-0 text-[#64748b] text-[14px] w-[494px]"
-                        data-node-id="233:4116"
-                      >
-                        Identify conflicting information and communicate the appropriate next action.
-                      </p>
-                    </div>
-                  </div>
-                  <div
-                    className="bg-white border border-[#e2e8f0] border-solid col-2 content-stretch flex flex-col items-start justify-self-stretch min-h-[200px] px-[28px] py-[24px] relative rounded-[10px] row-2 self-stretch shrink-0"
-                    data-node-id="233:4117"
-                    data-name="Article"
-                  >
-                    <div
-                      className="content-stretch flex gap-[10px] h-[16.5px] items-center relative shrink-0 w-full"
-                      data-node-id="233:4118"
-                      data-name="Text"
-                    >
-                      <div
-                        className="bg-[#22c55e] relative rounded-[4px] shrink-0 size-[8px]"
-                        data-node-id="233:4119"
-                        data-name="Italic Text"
-                      />
-                      <p
-                        className="[word-break:break-word] font-['Geist:SemiBold'] font-[650] leading-[16.5px] relative shrink-0 text-[#475569] text-[11px] tracking-[1.1px] uppercase whitespace-nowrap"
-                        data-node-id="233:4120"
-                      >
-                        Visual severity
-                      </p>
-                    </div>
-                    <div
-                      className="content-stretch flex flex-col items-start pt-[16px] relative shrink-0 w-[494px]"
-                      data-node-id="233:4121"
-                      data-name="Heading 3"
-                    >
-                      <p
-                        className="[word-break:break-word] font-['Geist:SemiBold'] font-semibold leading-[26px] relative shrink-0 text-[#0f172a] text-[19px] w-full"
-                        data-node-id="233:4122"
-                      >
-                        Using Visual Hierarchy to Communicate Operational Status
-                      </p>
-                    </div>
-                    <div
-                      className="content-stretch flex flex-col items-start pt-[8px] relative shrink-0 w-full"
-                      data-node-id="233:4123"
-                      data-name="Paragraph"
-                    >
-                      <p
-                        className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[21px] relative shrink-0 text-[#64748b] text-[14px] w-[494px]"
-                        data-node-id="233:4124"
-                      >
-                        Use consistent status treatments to distinguish confirmations, warnings and blocked operations.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className="bg-white content-stretch flex flex-col items-center relative shrink-0 w-full"
             data-node-id="233:4125"
             data-name="Section"
           >
@@ -2900,7 +2515,7 @@ export function WarehouseFigma() {
             data-name="Extending the design system with variables and tokens"
           >
             <div
-              className="content-stretch flex flex-col gap-[36px] items-start overflow-clip pb-[80px] pt-[64px] relative shrink-0 w-[1120px]"
+              className="content-stretch flex flex-col gap-[36px] items-start overflow-clip pt-[64px] relative shrink-0 w-[1120px]"
               data-node-id="233:4170"
               data-name="06 — Extending the design system with variables and tokens — reading column"
             >
@@ -2936,281 +2551,14 @@ export function WarehouseFigma() {
                   className="font-['Geist:Regular'] font-normal leading-[23px] min-w-full relative shrink-0 text-[#64748b] text-[15px] w-[min-content]"
                   data-node-id="233:4177"
                 >
-                  The existing design system provided reusable components and visual styles, but shared design values were not yet organised through Figma variables.
-                </p>
-                <p
-                  className="font-['Geist:Regular'] font-normal leading-[23px] min-w-full relative shrink-0 text-[#64748b] text-[15px] w-[min-content]"
-                  data-node-id="233:4178"
-                >
-                  As the design system was used across multiple screens and workflows, managing and
-                  updating visual properties through individual styles could become cumbersome.
+                  The project had an established design system, but shared visual properties weren't organised through Figma variables.
                 </p>
                 <p
                   className="font-['Geist:Regular'] font-normal leading-[23px] min-w-full relative shrink-0 text-[#64748b] text-[15px] w-[min-content]"
                   data-node-id="233:4179"
                 >
-                  I introduced variables and tokens to extend the system without replacing its established visual language.
+                  I introduced reusable variables and tokens for colour, spacing, typography, corner radius and effects, allowing shared design values to be managed centrally without changing the existing visual language.
                 </p>
-              </div>
-              <div
-                className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0 w-[1120px]"
-                data-node-id="233:4180"
-                data-name="01 — Identifying the opportunity"
-              >
-                <p
-                  className="font-['Geist:SemiBold'] font-[650] leading-[18px] relative shrink-0 text-[#2563eb] text-[12px] tracking-[0.96px] uppercase w-full"
-                  data-node-id="233:4181"
-                >
-                  01 — Identifying the opportunity
-                </p>
-                <p
-                  className="font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] w-full"
-                  data-node-id="233:4182"
-                >
-                  Moving from individually managed styles to reusable variables
-                </p>
-                <p
-                  className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
-                  data-node-id="233:4183"
-                >
-                  The existing design system provided a visual foundation for the product, but its
-                  styling properties were not yet structured as reusable variables in Figma.
-                </p>
-                <p
-                  className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
-                  data-node-id="233:4184"
-                >
-                  I saw an opportunity to make these properties easier to manage by introducing
-                  variables for commonly used design values.
-                </p>
-              </div>
-              <div
-                className="[word-break:break-word] content-stretch flex flex-col gap-[18px] items-start overflow-clip relative shrink-0 w-[1120px]"
-                data-node-id="233:4185"
-                data-name="Extending the system"
-              >
-                <p
-                  className="font-['Geist:SemiBold'] font-[650] leading-[18px] min-w-full relative shrink-0 text-[#2563eb] text-[12px] tracking-[0.96px] uppercase w-[min-content]"
-                  data-node-id="233:4186"
-                >
-                  02 — Extending the system
-                </p>
-                <p
-                  className="font-['Geist:SemiBold'] font-semibold leading-[24px] min-w-full relative shrink-0 text-[#0f172a] text-[17px] w-[min-content]"
-                  data-node-id="233:4187"
-                >
-                  Design properties covered
-                </p>
-                <p
-                  className="font-['Geist:Regular'] font-normal leading-[23px] min-w-full relative shrink-0 text-[#475569] text-[15px] w-[min-content]"
-                  data-node-id="233:4188"
-                >
-                  I organised reusable variables around the following properties:
-                </p>
-                <div
-                  className="content-stretch flex gap-[16px] items-start overflow-clip relative shrink-0 w-[1120px]"
-                  data-node-id="233:4189"
-                  data-name="Colour and spacing variables"
-                >
-                  <div
-                    className="bg-white border border-[#e2e8f0] border-solid content-stretch flex flex-col gap-[12px] items-start overflow-clip px-[28px] py-[24px] relative rounded-[10px] shrink-0 w-[552px]"
-                    data-node-id="233:4190"
-                    data-name="Colour variables"
-                  >
-                    <p
-                      className="font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] w-full"
-                      data-node-id="233:4191"
-                    >
-                      Colour
-                    </p>
-                    <div
-                      className="font-['Geist:Regular'] font-normal leading-[0] relative shrink-0 text-[#64748b] text-[15px] w-full"
-                      data-node-id="233:4192"
-                    >
-                      <p className="leading-[23px] mb-0">• Primary and secondary colours</p>
-                      <p className="leading-[23px] mb-0">• Background and surface colours</p>
-                      <p className="leading-[23px] mb-0">• Text and icon colours</p>
-                      <p className="leading-[23px]">• Status and feedback colours</p>
-                    </div>
-                  </div>
-                  <div
-                    className="bg-white border border-[#e2e8f0] border-solid content-stretch flex flex-col gap-[12px] items-start overflow-clip px-[28px] py-[24px] relative rounded-[10px] shrink-0 w-[552px]"
-                    data-node-id="233:4193"
-                    data-name="Spacing variables"
-                  >
-                    <p
-                      className="font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] w-full"
-                      data-node-id="233:4194"
-                    >
-                      Spacing
-                    </p>
-                    <p
-                      className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#64748b] text-[15px] w-full"
-                      data-node-id="233:4195"
-                    >
-                      Padding, gaps and layout values.
-                    </p>
-                    <p
-                      className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#64748b] text-[15px] w-full"
-                      data-node-id="233:4196"
-                    >
-                      Reusable values for padding and gaps.
-                    </p>
-                  </div>
-                </div>
-                <div
-                  className="content-stretch flex gap-[16px] items-start overflow-clip relative shrink-0 w-[1120px]"
-                  data-node-id="233:4197"
-                  data-name="Typography radius and effects"
-                >
-                  <div
-                    className="bg-white border border-[#e2e8f0] border-solid content-stretch flex flex-col gap-[12px] items-start overflow-clip px-[28px] py-[24px] relative rounded-[10px] shrink-0 w-[362.667px]"
-                    data-node-id="233:4198"
-                    data-name="Typography"
-                  >
-                    <p
-                      className="font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] w-full"
-                      data-node-id="233:4199"
-                    >
-                      Typography
-                    </p>
-                    <p
-                      className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#64748b] text-[15px] w-full"
-                      data-node-id="233:4200"
-                    >
-                      Reusable text-related values.
-                    </p>
-                  </div>
-                  <div
-                    className="bg-white border border-[#e2e8f0] border-solid content-stretch flex flex-col gap-[12px] items-start overflow-clip px-[28px] py-[24px] relative rounded-[10px] shrink-0 w-[362.667px]"
-                    data-node-id="233:4201"
-                    data-name="Border radius"
-                  >
-                    <p
-                      className="font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] w-full"
-                      data-node-id="233:4202"
-                    >
-                      Border radius
-                    </p>
-                    <p
-                      className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#64748b] text-[15px] w-full"
-                      data-node-id="233:4203"
-                    >
-                      Consistent component geometry.
-                    </p>
-                  </div>
-                  <div
-                    className="bg-white border border-[#e2e8f0] border-solid content-stretch flex flex-col gap-[12px] items-start overflow-clip px-[28px] py-[24px] relative rounded-[10px] shrink-0 w-[362.667px]"
-                    data-node-id="233:4204"
-                    data-name="Effects"
-                  >
-                    <p
-                      className="font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] w-full"
-                      data-node-id="233:4205"
-                    >
-                      Effects
-                    </p>
-                    <p
-                      className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#64748b] text-[15px] w-full"
-                      data-node-id="233:4206"
-                    >
-                      Reusable shadow and effect values.
-                    </p>
-                  </div>
-                </div>
-                <p
-                  className="font-['Geist:Regular'] font-normal leading-[23px] min-w-full relative shrink-0 text-[#475569] text-[15px] w-[min-content]"
-                  data-node-id="233:4207"
-                >
-                  These variables extended the existing system rather than replacing its established
-                  visual language.
-                </p>
-              </div>
-              <div
-                className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0 w-[1120px]"
-                data-node-id="233:4208"
-                data-name="03 — What changed"
-              >
-                <p
-                  className="font-['Geist:SemiBold'] font-[650] leading-[18px] relative shrink-0 text-[#2563eb] text-[12px] tracking-[0.96px] uppercase w-full"
-                  data-node-id="233:4209"
-                >
-                  03 — What changed
-                </p>
-                <p
-                  className="font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] w-full"
-                  data-node-id="233:4210"
-                >
-                  Improving consistency and maintainability
-                </p>
-                <p
-                  className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
-                  data-node-id="233:4211"
-                >
-                  Shared properties could be managed through reusable values, providing a more maintainable foundation for components and workflows.
-                </p>
-                <p
-                  className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
-                  data-node-id="233:4212"
-                >
-                  This provided a more maintainable foundation for:
-                </p>
-                <div
-                  className="font-['Geist:Regular'] font-normal leading-[0] relative shrink-0 text-[#475569] text-[15px] w-full"
-                  data-node-id="233:4213"
-                >
-                  <p className="leading-[23px] mb-0">
-                    • Reusing consistent values across screens and components.
-                  </p>
-                  <p className="leading-[23px] mb-0">
-                    • Updating shared visual properties more efficiently.
-                  </p>
-                  <p className="leading-[23px] mb-0">
-                    • Reducing inconsistencies caused by independently managed values.
-                  </p>
-                  <p className="leading-[23px]">
-                    • Supporting future design changes as the product evolved.
-                  </p>
-                </div>
-              </div>
-              <div
-                className="content-stretch flex flex-col gap-[18px] items-start overflow-clip relative shrink-0 w-[1120px]"
-                data-node-id="233:4214"
-                data-name="Evidence from the Figma file"
-              >
-                <p
-                  className="[word-break:break-word] font-['Geist:SemiBold'] font-[650] leading-[18px] min-w-full relative shrink-0 text-[#2563eb] text-[12px] tracking-[0.96px] uppercase w-[min-content]"
-                  data-node-id="233:4215"
-                >
-                  04 — Evidence from the Figma file
-                </p>
-                <p
-                  className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[23px] min-w-full relative shrink-0 text-[#475569] text-[15px] w-[min-content]"
-                  data-node-id="233:4216"
-                >
-                  Variable collections, token organisation and components using shared values.
-                </p>
-                <div
-                  className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[0] min-w-full relative shrink-0 text-[#475569] text-[15px] w-[min-content]"
-                  data-node-id="233:4217"
-                >
-                  <p className="leading-[23px] mb-0">• Colour variable collections.</p>
-                  <p className="leading-[23px] mb-0">• Spacing variables.</p>
-                  <p className="leading-[23px] mb-0">• Typography-related styles and variables.</p>
-                  <p className="leading-[23px] mb-0">• Border-radius and effect variables.</p>
-                  <p className="leading-[23px]">• Existing components using the reusable values.</p>
-                </div>
-                <div
-                  className="h-[638.014px] relative rounded-[10px] shrink-0 w-[1120px]"
-                  data-node-id="233:4218"
-                  data-name="Figma variable collections — original evidence"
-                >
-                  <img
-                    alt=""
-                    className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10px] size-full"
-                    src={imgFigmaVariableCollectionsOriginalEvidence}
-                  />
-                </div>
               </div>
             </div>
           </div>
@@ -3220,7 +2568,7 @@ export function WarehouseFigma() {
             data-name="Collaboration and implementation"
           >
             <div
-              className="content-stretch flex flex-col gap-[36px] items-start overflow-clip pb-[80px] pt-[64px] relative shrink-0 w-[1120px]"
+              className="content-stretch flex flex-col gap-[36px] items-start overflow-clip pt-[40px] relative shrink-0 w-[1120px]"
               data-node-id="233:4220"
               data-name="07 — Collaboration and implementation — reading column"
             >
@@ -3234,162 +2582,15 @@ export function WarehouseFigma() {
                 data-node-id="233:4222"
                 data-name="Section introduction"
               >
-                <div
-                  className="content-stretch flex font-['Geist:SemiBold'] font-[650] gap-[14px] items-start leading-[42px] overflow-clip relative shrink-0 text-[32px] tracking-[-0.64px] w-[1120px]"
-                  data-node-id="233:4223"
-                  data-name="Section heading"
-                >
-                  <p
-                    className="flex-[1_0_0] min-w-px relative text-[#0f172a]"
-                    data-node-id="233:4225"
-                  >
-                    Collaboration and implementation
-                  </p>
-                </div>
-                <p
-                  className="font-['Geist:SemiBold'] font-semibold leading-[24px] min-w-full relative shrink-0 text-[#475569] text-[17px] w-[min-content]"
-                  data-node-id="233:4226"
-                >
-                  From documented requirements to working interfaces.
+                <h2 className="font-['Geist:SemiBold'] font-[650] leading-[42px] text-[32px] tracking-[-0.64px] text-[#0f172a]">
+                  From Figma to the warehouse floor.
+                </h2>
+                <p className="font-['Geist:Regular'] leading-[23px] text-[15px] text-[#64748b]">
+                  I worked directly with client stakeholders to clarify operational requirements and with developers to define scanning behaviour, validation states and recovery paths.
                 </p>
-                <p
-                  className="font-['Geist:Regular'] font-normal leading-[23px] min-w-full relative shrink-0 text-[#64748b] text-[15px] w-[min-content]"
-                  data-node-id="233:4227"
-                >
-                  The work involved ongoing collaboration with client stakeholders and developers to
-                  translate documented operational requirements into working interfaces.
+                <p className="font-['Geist:Regular'] leading-[23px] text-[15px] text-[#64748b]">
+                  The interfaces were subsequently implemented in the client's warehouse management application.
                 </p>
-                <p
-                  className="font-['Geist:Regular'] font-normal leading-[23px] min-w-full relative shrink-0 text-[#64748b] text-[15px] w-[min-content]"
-                  data-node-id="233:4228"
-                >
-                  Since the project was already underway when I joined, I worked within its
-                  established workflows and design system, clarifying expectations with stakeholders
-                  and refining the interfaces for implementation.
-                </p>
-              </div>
-              <div
-                className="[word-break:break-word] content-stretch flex gap-[16px] items-start overflow-clip relative shrink-0 w-[1120px]"
-                data-node-id="233:4229"
-                data-name="Stakeholder and developer collaboration"
-              >
-                <div
-                  className="bg-white border border-[#e2e8f0] border-solid content-stretch flex flex-col gap-[12px] items-start overflow-clip px-[28px] py-[24px] relative rounded-[10px] shrink-0 w-[552px]"
-                  data-node-id="233:4230"
-                  data-name="01 — Working with stakeholders"
-                >
-                  <p
-                    className="font-['Geist:SemiBold'] font-[650] leading-[18px] relative shrink-0 text-[#2563eb] text-[12px] tracking-[0.96px] uppercase w-full"
-                    data-node-id="233:4231"
-                  >
-                    01 — Working with stakeholders
-                  </p>
-                  <p
-                    className="font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] w-full"
-                    data-node-id="233:4232"
-                  >
-                    Clarifying operational expectations
-                  </p>
-                  <p
-                    className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
-                    data-node-id="233:4233"
-                  >
-                    I worked directly with client stakeholders to clarify operational expectations, required information and exception scenarios.
-                  </p>
-                  <p
-                    className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
-                    data-node-id="233:4234"
-                  >
-                    These discussions helped clarify workflow expectations, required information,
-                    validation scenarios and the intended behaviour of individual screens.
-                  </p>
-                </div>
-                <div
-                  className="bg-white border border-[#e2e8f0] border-solid content-stretch flex flex-col gap-[12px] items-start overflow-clip px-[28px] py-[24px] relative rounded-[10px] shrink-0 w-[552px]"
-                  data-node-id="233:4235"
-                  data-name="02 — Working with developers"
-                >
-                  <p
-                    className="font-['Geist:SemiBold'] font-[650] leading-[18px] relative shrink-0 text-[#2563eb] text-[12px] tracking-[0.96px] uppercase w-full"
-                    data-node-id="233:4236"
-                  >
-                    02 — Working with developers
-                  </p>
-                  <p
-                    className="font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] w-full"
-                    data-node-id="233:4237"
-                  >
-                    Aligning interface behaviour with implementation
-                  </p>
-                  <p
-                    className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
-                    data-node-id="233:4238"
-                  >
-                    I collaborated with developers to discuss the designed interfaces and their
-                    expected interactions.
-                  </p>
-                  <p
-                    className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
-                    data-node-id="233:4239"
-                  >
-                    I communicated screen states, scanning interactions, validation behaviour and recovery paths to support implementation.
-                  </p>
-                </div>
-              </div>
-              <div
-                className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0 w-[1120px]"
-                data-node-id="233:4240"
-                data-name="03 — From design to implementation"
-              >
-                <p
-                  className="font-['Geist:SemiBold'] font-[650] leading-[18px] relative shrink-0 text-[#2563eb] text-[12px] tracking-[0.96px] uppercase w-full"
-                  data-node-id="233:4241"
-                >
-                  03 — From design to implementation
-                </p>
-                <p
-                  className="font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] w-full"
-                  data-node-id="233:4242"
-                >
-                  Delivering screens that moved into the client product
-                </p>
-                <p
-                  className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
-                  data-node-id="233:4243"
-                >
-                  The interfaces I designed were subsequently implemented in the client's warehouse management application.
-                </p>
-                <p
-                  className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
-                  data-node-id="233:4244"
-                >
-                  This extended across the operational interfaces, including Kanban replenishment,
-                  truck dispatch and preserial stock creation.
-                </p>
-                <p
-                  className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
-                  data-node-id="233:4245"
-                >
-                  The final implemented interfaces demonstrate how the design work translated from
-                  Figma into the product.
-                </p>
-              </div>
-              <div
-                className="content-stretch flex flex-col items-start overflow-clip relative shrink-0 w-[1120px]"
-                data-node-id="233:4246"
-                data-name="Client feedback — implementation evidence"
-              >
-                <div
-                  className="h-[719.012px] relative rounded-[10px] shrink-0 w-[1120px]"
-                  data-node-id="233:4247"
-                  data-name="Client collaboration feedback — original evidence"
-                >
-                  <img
-                    alt=""
-                    className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10px] size-full"
-                    src={imgClientCollaborationFeedbackOriginalEvidence}
-                  />
-                </div>
               </div>
             </div>
           </div>
@@ -3399,7 +2600,7 @@ export function WarehouseFigma() {
             data-name="Outcome and reflection"
           >
             <div
-              className="content-stretch flex flex-col gap-[36px] items-start overflow-clip pb-[80px] pt-[64px] relative shrink-0 w-[1120px]"
+              className="content-stretch flex flex-col gap-[36px] items-start overflow-clip pb-[80px] pt-[40px] relative shrink-0 w-[1120px]"
               data-node-id="233:4249"
               data-name="08 — Outcome and reflection — reading column"
             >
@@ -3422,7 +2623,7 @@ export function WarehouseFigma() {
                     className="flex-[1_0_0] min-w-px relative text-[#0f172a]"
                     data-node-id="233:4254"
                   >
-                    Outcome and reflection
+                    Project outcomes
                   </p>
                 </div>
                 <p
@@ -3445,12 +2646,6 @@ export function WarehouseFigma() {
                 data-node-id="233:4257"
                 data-name="Delivery outcomes"
               >
-                <p
-                  className="font-['Geist:SemiBold'] font-[650] leading-[18px] min-w-full relative shrink-0 text-[#2563eb] text-[12px] tracking-[0.96px] uppercase w-[min-content]"
-                  data-node-id="233:4258"
-                >
-                  01 — Delivery outcomes
-                </p>
                 <div
                   className="content-stretch flex gap-[16px] items-start overflow-clip relative shrink-0 w-[1120px]"
                   data-node-id="233:4259"
@@ -3536,129 +2731,20 @@ export function WarehouseFigma() {
                   </div>
                 </div>
               </div>
-              <div
-                className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0 w-[1120px]"
-                data-node-id="233:4273"
-                data-name="02 — What I learned"
-              >
-                <p
-                  className="font-['Geist:SemiBold'] font-[650] leading-[18px] min-w-full relative shrink-0 text-[#2563eb] text-[12px] tracking-[0.96px] uppercase w-[min-content]"
-                  data-node-id="233:4274"
-                >
-                  Reflection
-                </p>
-                <p
-                  className="font-['Geist:SemiBold'] font-semibold leading-[24px] min-w-full relative shrink-0 text-[#0f172a] text-[17px] w-[min-content]"
-                  data-node-id="233:4275"
-                >
+              <section className="flex flex-col gap-[16px] w-full">
+                <h2 className="font-['Geist:SemiBold'] font-[650] leading-[42px] text-[32px] tracking-[-0.64px] text-[#0f172a]">
                   Designing for operations means designing for consequences.
+                </h2>
+                <p className="font-['Geist:Regular'] leading-[23px] text-[15px] text-[#475569]">
+                  One of my biggest takeaways was that a successful interaction doesn't always mean a successful operation.
                 </p>
-                <p
-                  className="font-['Geist:Regular'] font-normal leading-[23px] min-w-full relative shrink-0 text-[#475569] text-[15px] w-[min-content]"
-                  data-node-id="233:4276"
-                >
-                  The most important distinction I took away from this project is that a successful interaction does not always mean a successful operation.
+                <p className="font-['Geist:Regular'] leading-[23px] text-[15px] text-[#475569]">
+                  A barcode can be scanned correctly and still belong to the wrong work centre. A label can be printed and still require physical verification.
                 </p>
-                <p
-                  className="font-['Geist:Regular'] font-normal leading-[23px] min-w-full relative shrink-0 text-[#475569] text-[15px] w-[min-content]"
-                  data-node-id="233:4277"
-                >
-                  A few lessons stood out:
+                <p className="font-['Geist:Regular'] leading-[23px] text-[15px] text-[#475569]">
+                  This project taught me to think beyond what happens on the interface and consider what happens because of it.
                 </p>
-                <div
-                  className="content-stretch flex flex-col gap-[8px] items-start overflow-clip pt-[12px] relative shrink-0 w-[1120px]"
-                  data-node-id="233:4278"
-                  data-name="Understand the operation before designing the interface"
-                >
-                  <p
-                    className="font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] w-full"
-                    data-node-id="233:4279"
-                  >
-                    Understand the operation before designing the interface
-                  </p>
-                  <p
-                    className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
-                    data-node-id="233:4280"
-                  >
-                    A warehouse workflow is shaped by physical tasks, operational rules and
-                    dependencies. Understanding what the operator needs to accomplish is essential
-                    before deciding how the interface should behave.
-                  </p>
-                </div>
-                <div
-                  className="content-stretch flex flex-col gap-[8px] items-start overflow-clip pt-[12px] relative shrink-0 w-[1120px]"
-                  data-node-id="233:4281"
-                  data-name="Treat feedback and validation as part of the interaction"
-                >
-                  <p
-                    className="font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] w-full"
-                    data-node-id="233:4282"
-                  >
-                    Treat feedback and validation as part of the interaction
-                  </p>
-                  <p
-                    className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
-                    data-node-id="233:4283"
-                  >
-                    A barcode can be captured correctly while the associated business operation remains invalid.
-                  </p>
-                </div>
-                <div
-                  className="content-stretch flex flex-col gap-[8px] items-start overflow-clip pt-[12px] relative shrink-0 w-[1120px]"
-                  data-node-id="233:4284"
-                  data-name="Make exceptions understandable"
-                >
-                  <p
-                    className="font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] w-full"
-                    data-node-id="233:4285"
-                  >
-                    Make exceptions understandable
-                  </p>
-                  <p
-                    className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
-                    data-node-id="233:4286"
-                  >
-                    An interface should not only support the expected path. It should also help
-                    operators recognise why an action cannot proceed and understand what they can do
-                    next.
-                  </p>
-                </div>
-                <div
-                  className="content-stretch flex flex-col gap-[8px] items-start overflow-clip pt-[12px] relative shrink-0 w-[1120px]"
-                  data-node-id="233:4287"
-                  data-name="Think beyond individual screens"
-                >
-                  <p
-                    className="font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] w-full"
-                    data-node-id="233:4288"
-                  >
-                    Think beyond individual screens
-                  </p>
-                  <p
-                    className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
-                    data-node-id="233:4289"
-                  >
-                    Consistent interaction patterns and reusable design values make it easier to
-                    maintain and extend an interface across multiple workflows.
-                  </p>
-                </div>
-              </div>
-              <div
-                className="[word-break:break-word] bg-[#eff6ff] border border-[#2563eb] border-solid content-stretch flex flex-col gap-[16px] items-start overflow-clip px-[28px] py-[24px] relative rounded-[10px] shrink-0 w-[1120px]"
-                data-node-id="233:4290"
-                data-name="Final reflection"
-              >
-                <p
-                  className="font-['Geist:SemiBold'] font-[650] leading-[18px] relative shrink-0 text-[#2563eb] text-[12px] tracking-[0.96px] uppercase w-full"
-                  data-node-id="233:4291"
-                >
-                  Final reflection
-                </p>
-                <p
-                  className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
-                  data-node-id="233:4292"
-                >Designing for these differences requires understanding what happens beyond the screen and communicating it clearly when the system responds.</p>
-              </div>
+              </section>
             </div>
           </div>
         </div>
