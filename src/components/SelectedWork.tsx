@@ -18,8 +18,8 @@ const projects: Project[] = [
     image: '/assets/project-warehouse.png',
     tags: 'Manufacturing · Handheld application',
     number: '01',
-    title: 'Warehouse Operations & Material Movement',
-    description: 'Designing scan-first workflows for warehouse operators, with a focus on validation, error recovery and consistent interactions across Zebra handheld devices.',
+    title: 'Warehouse Management & Operations',
+    description: 'Designing scan-driven experiences for inventory preparation, production replenishment and outbound dispatch on Zebra handhelds.',
     link: routes.warehouseOperations
   },
   {

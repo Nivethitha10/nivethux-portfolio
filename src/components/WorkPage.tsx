@@ -28,9 +28,9 @@ const projects: WorkProject[] = [
   },
   {
     number: '02',
-    title: 'Warehouse Operations & Material Movement',
+    title: 'Warehouse Management & Operations',
     category: 'Manufacturing · Warehouse ops · Zebra handheld',
-    description: 'State-driven scanning workflows for line workers and warehouse teams — moving, tracking, and dispatching material with zero room for error.',
+    description: 'Designed eight scan-driven workflows for warehouse teams, from inventory preparation and production replenishment to outbound dispatch.',
     focus: 'Scan-first interaction design · Error recovery · Hardware-constrained UI',
     image: '/assets/project-warehouse.png',
     imageAlt: 'Warehouse worker scanning a package between storage racks',

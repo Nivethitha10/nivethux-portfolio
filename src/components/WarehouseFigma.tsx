@@ -36,12 +36,78 @@ const imgImage24Vectorized = `${assetPathPrefix}/a7816.svg`;
 const imgImage25Vectorized = `${assetPathPrefix}/55ee3.svg`;
 const imgImage26Vectorized = `${assetPathPrefix}/39530.svg`;
 
+type WorkflowScreen = {
+  image: string;
+  label: string;
+};
+
+const preserialScreens: WorkflowScreen[] = [
+  { image: imgImage01ScanMaterialLabel, label: "Scan material identifier" },
+  { image: imgImage02PrintProgress, label: "Generate and print labels" },
+  { image: imgImage03LabelVerification, label: "Verify printed labels" },
+  { image: imgImage04SerialCollision, label: "Handle serial conflicts" },
+];
+
+const kanbanScreens: WorkflowScreen[] = [
+  { image: imgImage01InstantReplenishmentScan, label: "Scan Kanban card" },
+  { image: imgImage02EmptySuccess, label: "Receive replenishment confirmation" },
+  { image: imgImage03WrongLineException, label: "Resolve work-centre mismatch" },
+];
+
+const closeTruckScreens: WorkflowScreen[] = [
+  { image: imgImage01HighSpeedLoading, label: "Scan and load pallets" },
+  { image: imgImage02VerifyShipment, label: "Review shipment progress" },
+  { image: imgImage03HoldToCloseAction, label: "Hold to confirm closure" },
+  { image: imgImage04RouteGuardBlock, label: "Resolve incorrect dock assignments" },
+];
+
+function WorkflowScanner({
+  screens,
+  onPreview,
+}: {
+  screens: WorkflowScreen[];
+  onPreview: (image: string) => void;
+}) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const screen = screens[activeIndex];
+  const advance = () => setActiveIndex((index) => (index + 1) % screens.length);
+  const nextLabel = activeIndex === screens.length - 1 ? "Restart" : "Next";
+
+  return (
+    <figure className="workflow-scanner">
+      <button
+        className="workflow-scanner__device"
+        type="button"
+        aria-label={`${nextLabel} workflow screen`}
+        onClick={advance}
+      >
+        <span className="workflow-scanner__bezel" aria-hidden="true" />
+        <img src={screen.image} alt="" />
+      </button>
+      <figcaption aria-live="polite" aria-atomic="true">
+        Step {activeIndex + 1} of {screens.length} · {screen.label}
+      </figcaption>
+      <div className="workflow-scanner__controls">
+        <button
+          type="button"
+          disabled={activeIndex === 0}
+          onClick={() => setActiveIndex((index) => index - 1)}
+        >
+          Previous
+        </button>
+        <button type="button" onClick={advance}>{nextLabel}</button>
+        <button type="button" onClick={() => onPreview(screen.image)}>Zoom</button>
+      </div>
+    </figure>
+  );
+}
+
 export function WarehouseFigma() {
   const [preview, setPreview] = useState<string | null>(null);
 
   const handlePageClick = (event: React.MouseEvent<HTMLElement>) => {
     const image = (event.target as HTMLElement).closest<HTMLImageElement>("img");
-    if (image && image.src.includes("/assets/warehouse-case-study/")) {
+    if (image && !image.closest(".workflow-scanner") && image.src.includes("/assets/warehouse-case-study/")) {
       setPreview(image.src);
     }
   };
@@ -233,8 +299,7 @@ export function WarehouseFigma() {
                   className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[28px] relative shrink-0 text-[#475569] text-[18px] w-[1120px]"
                   data-node-id="233:3567"
                 >
-                  Designing and delivering interfaces for warehouse inventory, replenishment and
-                  dispatch workflows.
+                  Designing scan-driven experiences for inventory preparation, production replenishment and outbound dispatch on industrial handheld devices.
                 </p>
               </div>
               <div
@@ -243,7 +308,7 @@ export function WarehouseFigma() {
                 data-name="Container:margin"
               >
                 <div
-                  className="gap-x-[12px] gap-y-[12px] grid grid-cols-[_____214.40px_214.40px_214.40px_214.40px_214.40px] grid-rows-[_59px] h-[74px] relative shrink-0 w-full"
+                  className="gap-[12px] grid grid-cols-6 relative shrink-0 w-full"
                   data-node-id="233:3569"
                   data-name="Container"
                 >
@@ -303,7 +368,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:Medium'] font-[550] leading-[17px] relative shrink-0 text-[#0f172a] text-[13px] w-full"
                         data-node-id="233:3579"
                       >
-                        Zebra TC52 / TC57 Handheld Devices
+                        Zebra TC52 / TC57
                       </p>
                     </div>
                   </div>
@@ -333,7 +398,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:Medium'] font-[550] leading-[17px] relative shrink-0 text-[#0f172a] text-[13px] w-full"
                         data-node-id="233:3584"
                       >
-                        Client stakeholders and developers
+                        Client stakeholders &amp; developers
                       </p>
                     </div>
                   </div>
@@ -393,9 +458,13 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:Medium'] font-[550] leading-[17px] relative shrink-0 text-[#0f172a] text-[13px] whitespace-nowrap"
                         data-node-id="233:3594"
                       >
-                        Enterprise · Client project
+                        Enterprise client project
                       </p>
                     </div>
+                  </div>
+                  <div className="bg-[#f8fafc] border border-[#e2e8f0] border-solid col-6 row-1 flex flex-col gap-[4px] min-h-[74px] px-[20px] py-[10px] rounded-[8px]">
+                    <p className="font-[650] leading-[14px] text-[#475569] text-[11px] uppercase">Scope</p>
+                    <p className="font-[550] leading-[17px] text-[#0f172a] text-[13px]">8 operational workflows</p>
                   </div>
                 </div>
               </div>
@@ -498,7 +567,7 @@ export function WarehouseFigma() {
                       </p>
                       <li className="ms-[calc(var(--list-marker-font-size,0)*1.5*0)]">
                         <span className="leading-[40px] text-[32px]">
-                          An ongoing enterprise warehouse project
+                          Designing within an established product.
                         </span>
                       </li>
                     </div>
@@ -509,23 +578,10 @@ export function WarehouseFigma() {
                     data-name="Paragraph"
                   >
                     <p className="relative shrink-0 w-[603px]" data-node-id="233:3614">
-                      The Warehouse Management System was an ongoing client project when I joined
-                      the design team. The core workflows and business requirements had already been
-                      documented, and an existing design system was in place.
-                    </p>
-                    <p className="relative shrink-0 w-[603px]" data-node-id="233:3615">
-                      I reviewed the available design references and worked directly with the client
-                      to understand how the application was expected to support warehouse
-                      operations.
+                      I joined an ongoing warehouse management project with documented operational requirements, established workflows and an existing design system.
                     </p>
                     <p className="relative shrink-0 w-[603px]" data-node-id="233:3616">
-                      My responsibility was to translate these requirements into functional
-                      interfaces, refine the experience within the existing product framework, and
-                      collaborate with stakeholders and developers through implementation.
-                    </p>
-                    <p className="relative shrink-0 w-[603px]" data-node-id="233:3617">
-                      The work covered several warehouse operations, including Kanban replenishment,
-                      truck dispatch and preserial stock creation.
+                      My responsibility was to translate these requirements into functional interfaces, clarify interaction behaviour with stakeholders and support implementation alongside developers.
                     </p>
                   </div>
                 </div>
@@ -554,7 +610,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:SemiBold'] font-[650] leading-[18px] relative shrink-0 text-[#475569] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap"
                         data-node-id="233:3622"
                       >
-                        My Role and scope
+                        What I inherited and contributed
                       </p>
                     </div>
                   </div>
@@ -594,7 +650,7 @@ export function WarehouseFigma() {
                           className="[word-break:break-word] font-['Geist:SemiBold'] font-semibold leading-[28px] relative shrink-0 text-[#0f172a] text-[20px] whitespace-nowrap"
                           data-node-id="233:3638"
                         >
-                          Requirements
+                          Established requirements
                         </p>
                       </div>
                       <div
@@ -606,8 +662,7 @@ export function WarehouseFigma() {
                           className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[#475569] text-[14px] w-[297px]"
                           data-node-id="233:3640"
                         >
-                          Worked from documented requirements and clarified expectations with the
-                          client
+                          Documented business requirements and operational workflows.
                         </p>
                       </div>
                     </div>
@@ -642,7 +697,7 @@ export function WarehouseFigma() {
                           className="[word-break:break-word] font-['Geist:SemiBold'] font-semibold leading-[28px] relative shrink-0 text-[#0f172a] text-[20px] whitespace-nowrap"
                           data-node-id="233:3651"
                         >
-                          Product direction
+                          Existing design foundations
                         </p>
                       </div>
                       <div
@@ -654,7 +709,7 @@ export function WarehouseFigma() {
                           className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[#475569] text-[14px] w-[297px]"
                           data-node-id="233:3653"
                         >
-                          Inherited established workflows and product direction
+                          Established product direction, visual language, reusable components and styles.
                         </p>
                       </div>
                     </div>
@@ -701,7 +756,7 @@ export function WarehouseFigma() {
                           className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[#475569] text-[14px] w-[297px]"
                           data-node-id="233:3662"
                         >
-                          Designed screens for assigned warehouse workflows
+                          Designed interfaces across eight warehouse workflows, including scanning, validation and recovery states.
                         </p>
                       </div>
                     </div>
@@ -748,7 +803,7 @@ export function WarehouseFigma() {
                           className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[#475569] text-[14px] w-[297px]"
                           data-node-id="233:3672"
                         >
-                          Introduced variables and tokens across the existing system
+                          Extended the existing system using variables and tokens.
                         </p>
                       </div>
                     </div>
@@ -795,7 +850,7 @@ export function WarehouseFigma() {
                           className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[#475569] text-[14px] w-[297px]"
                           data-node-id="233:3683"
                         >
-                          Worked directly with stakeholders and developers
+                          Aligned operational expectations with client stakeholders.
                         </p>
                       </div>
                     </div>
@@ -842,7 +897,7 @@ export function WarehouseFigma() {
                           className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[#475569] text-[14px] w-[297px]"
                           data-node-id="233:3694"
                         >
-                          Delivered designs that were implemented
+                          Supported developers through implementation.
                         </p>
                       </div>
                     </div>
@@ -867,7 +922,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:SemiBold'] font-semibold leading-[28px] relative shrink-0 text-[#0f172a] text-[20px] whitespace-nowrap"
                         data-node-id="233:3698"
                       >
-                        3 of 8 Designed Core Workflows
+                        Three of the eight workflows I designed are explored below.
                       </p>
                     </div>
                     <div
@@ -894,7 +949,7 @@ export function WarehouseFigma() {
                               className="[word-break:break-word] font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#475569] text-[16px] whitespace-nowrap"
                               data-node-id="233:3703"
                             >
-                              01 - Preserial Create
+                              01 — Preserial Stock Creation
                             </p>
                           </div>
                           <div
@@ -906,7 +961,7 @@ export function WarehouseFigma() {
                               className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[#64748b] text-[14px] whitespace-nowrap"
                               data-node-id="233:3705"
                             >
-                              Serial label generation and verification.
+                              Serial label generation, printing and verification.
                             </p>
                           </div>
                         </div>
@@ -1007,7 +1062,7 @@ export function WarehouseFigma() {
                   className="[word-break:break-word] absolute font-['Geist:SemiBold'] font-[650] leading-[18px] left-0 text-[#2563eb] text-[14px] top-[3.5px] tracking-[2.8px] uppercase whitespace-nowrap"
                   data-node-id="233:3721"
                 >
-                  Understanding the workflows
+                  Understanding the operations
                 </p>
               </div>
               <div
@@ -1019,7 +1074,7 @@ export function WarehouseFigma() {
                   className="[word-break:break-word] font-['Geist:SemiBold'] font-semibold leading-[40px] relative shrink-0 text-[#0f172a] text-[32px] tracking-[-0.64px] whitespace-nowrap"
                   data-node-id="233:3723"
                 >
-                  Three operations. Three different points in the material lifecycle.
+                  Three workflows across the material lifecycle.
                 </p>
               </div>
               <div
@@ -1031,9 +1086,7 @@ export function WarehouseFigma() {
                   className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[24px] relative shrink-0 text-[#475569] text-[16px] w-[940px]"
                   data-node-id="233:3725"
                 >
-                  The WMS supports different stages of warehouse operations — from preparing
-                  traceable inventory to replenishing production lines and dispatching loaded
-                  shipments. Each workflow has a distinct operational goal and set of validations.
+                  Each operation involves different tasks, dependencies and consequences, requiring interfaces that respond to its specific operational needs.
                 </p>
               </div>
               <div
@@ -1078,7 +1131,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[#475569] text-[14px] w-[347px]"
                         data-node-id="233:3733"
                       >
-                        Generate, print and verify serialized labels.
+                        Generate, print and verify serialized labels for physical inventory.
                       </p>
                     </div>
                   </div>
@@ -1114,7 +1167,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[#475569] text-[14px] w-[347px]"
                         data-node-id="233:3739"
                       >
-                        Trigger material replenishment for production.
+                        Identify materials requiring replenishment on production lines.
                       </p>
                     </div>
                   </div>
@@ -1150,7 +1203,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[#475569] text-[14px] w-[347px]"
                         data-node-id="233:3745"
                       >
-                        Verify loaded pallets before closing a shipment.
+                        Verify loaded pallets and complete outbound shipments.
                       </p>
                     </div>
                   </div>
@@ -1223,7 +1276,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:Medium'] font-[550] leading-[20px] relative shrink-0 text-[#0f172a] text-[13px] text-center whitespace-nowrap"
                         data-node-id="233:3757"
                       >
-                        02. Instant replenishment scan
+                        Kanban replenishment scan
                       </p>
                     </div>
                   </div>
@@ -1284,7 +1337,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:Medium'] font-[550] leading-[20px] relative shrink-0 text-[#0f172a] text-[13px] text-center whitespace-nowrap"
                         data-node-id="233:3767"
                       >
-                        03. Fast scan with hold-commit
+                        Press and hold to close shipment
                       </p>
                     </div>
                   </div>
@@ -1345,17 +1398,12 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:Medium'] font-[550] leading-[20px] relative shrink-0 text-[#0f172a] text-[13px] text-center whitespace-nowrap"
                         data-node-id="233:3777"
                       >
-                        01. Strictly guarded block validation
+                        Serial conflict during verification
                       </p>
                     </div>
                   </div>
                 </div>
               </div>
-              <div
-                className="bg-[#e2e8f0] h-px relative shrink-0 w-full"
-                data-node-id="233:3778"
-                data-name="Container"
-              />
             </div>
           </div>
           <div
@@ -1364,7 +1412,7 @@ export function WarehouseFigma() {
             data-name="Section"
           >
             <div
-              className="content-stretch flex flex-col gap-[48px] items-start pb-[80px] pt-[64px] relative shrink-0 w-[1120px]"
+              className="content-stretch flex flex-col gap-[48px] items-start pb-[80px] relative shrink-0 w-[1120px]"
               data-node-id="233:3780"
               data-name="Container"
             >
@@ -1412,18 +1460,9 @@ export function WarehouseFigma() {
                       className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[24px] relative shrink-0 text-[#475569] text-[16px] whitespace-nowrap"
                       data-node-id="233:3789"
                     >
-                      Serial label generation and verification
+                      Serial label generation, printing and verification.
                     </p>
                   </div>
-                  <p
-                    className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#64748b] text-[15px] w-[980px]"
-                    data-node-id="233:3790"
-                  >
-                    The Preserial Stock Creation workflow supports the generation and printing of
-                    serialized labels for physical components. It connects material identification,
-                    serial label generation, printing and physical label verification within one
-                    workflow.
-                  </p>
                 </div>
               </div>
               <div
@@ -1451,7 +1490,7 @@ export function WarehouseFigma() {
                       className="[word-break:break-word] font-['Geist:SemiBold'] font-[650] leading-[18px] relative shrink-0 text-[#475569] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap"
                       data-node-id="233:3795"
                     >
-                      Operational Context
+                      The operational challenge
                     </p>
                   </div>
                 </div>
@@ -1482,20 +1521,17 @@ export function WarehouseFigma() {
                       data-name="Paragraph:margin"
                     >
                       <p className="relative shrink-0 w-[980px]" data-node-id="233:3801">
-                        Serialized labels provide identifiable information that can be associated
-                        with physical components.
+                        Generating a label does not guarantee that its physical print is readable or correctly associated with a component.
                       </p>
                       <p className="relative shrink-0 w-[980px]" data-node-id="233:3802">
-                        The workflow needs to capture the correct material information, generate the
-                        required serial labels and provide a way to verify that the printed labels
-                        can be scanned successfully.
+                        Operators need to distinguish labels that have been generated, printed and successfully verified.
                       </p>
                     </div>
                   </div>
                 </div>
               </div>
               <div
-                className="content-stretch flex flex-col h-[662px] items-start relative shrink-0 w-[1120px]"
+                className="content-stretch flex flex-col items-start relative shrink-0 w-[1120px]"
                 data-node-id="233:3803"
                 data-name="Container"
               >
@@ -1519,266 +1555,11 @@ export function WarehouseFigma() {
                       className="[word-break:break-word] font-['Geist:SemiBold'] font-[650] leading-[18px] relative shrink-0 text-[#475569] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap"
                       data-node-id="233:3807"
                     >
-                      Core Flow Progression
+                      Core workflow
                     </p>
                   </div>
                 </div>
-                <div
-                  className="content-stretch flex flex-col items-start pt-[20px] relative shrink-0 w-full"
-                  data-node-id="233:3808"
-                  data-name="Container:margin"
-                >
-                  <div
-                    className="gap-x-[18px] gap-y-[18px] grid grid-cols-[____266.50px_266.50px_266.50px_266.50px] grid-rows-[_582px] relative shrink-0 w-full"
-                    data-node-id="233:3809"
-                    data-name="Container"
-                  >
-                    <div
-                      className="col-1 content-stretch flex flex-col items-center justify-self-stretch relative row-1 self-stretch shrink-0"
-                      data-node-id="233:3810"
-                      data-name="Figure"
-                    >
-                      <div
-                        className="bg-[#101820] border-7 border-[#111827] border-solid content-stretch drop-shadow-[0px_26px_27.5px_rgba(15,23,42,0.2),0px_5px_7px_rgba(15,23,42,0.12)] flex flex-col h-[550px] items-start pt-[19px] relative rounded-[25px] shrink-0 w-[250px]"
-                        data-node-id="233:3811"
-                        data-name="Container"
-                      >
-                        <div
-                          className="flex-[517_0_0] min-h-px relative rounded-bl-[16px] rounded-br-[16px] w-[236px]"
-                          data-node-id="233:3812"
-                          data-name="Image (01. Scan Material Label)"
-                        >
-                          <img
-                            alt=""
-                            className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-bl-[16px] rounded-br-[16px] size-full"
-                            src={imgImage01ScanMaterialLabel}
-                          />
-                        </div>
-                        <div
-                          className="absolute bg-[#334155] h-[70px] left-[-10px] rounded-[4px] top-[80.4px] w-[5px]"
-                          data-node-id="233:3813"
-                          data-name="Text"
-                        />
-                        <div
-                          className="absolute bg-[#334155] h-[70px] left-[241px] rounded-[4px] top-[80.4px] w-[5px]"
-                          data-node-id="233:3814"
-                          data-name="Text"
-                        />
-                        <div
-                          className="absolute content-stretch flex gap-[8px] h-[19px] items-center justify-center left-0 top-0 w-[236px]"
-                          data-node-id="233:3815"
-                          data-name="Container"
-                        >
-                          <div
-                            className="bg-[#475569] h-[3px] relative rounded-[3px] shrink-0 w-[33px]"
-                            data-node-id="233:3816"
-                            data-name="Italic Text"
-                          />
-                          <div
-                            className="bg-[#263d47] relative rounded-[2px] shrink-0 size-[4px]"
-                            data-node-id="233:3817"
-                            data-name="Bold Text"
-                          />
-                        </div>
-                      </div>
-                      <div
-                        className="content-stretch flex flex-col items-start pt-[12px] relative shrink-0"
-                        data-node-id="233:3818"
-                        data-name="Figcaption:margin"
-                      >
-                        <p
-                          className="[word-break:break-word] font-['Geist:Medium'] font-[550] leading-[20px] relative shrink-0 text-[#0f172a] text-[13px] text-center whitespace-nowrap"
-                          data-node-id="233:3819"
-                        >
-                          01. Scan Material Label
-                        </p>
-                      </div>
-                    </div>
-                    <div
-                      className="col-2 content-stretch flex flex-col items-center justify-self-stretch relative row-1 self-stretch shrink-0"
-                      data-node-id="233:3820"
-                      data-name="Figure"
-                    >
-                      <div
-                        className="bg-[#101820] border-7 border-[#111827] border-solid content-stretch drop-shadow-[0px_26px_27.5px_rgba(15,23,42,0.2),0px_5px_7px_rgba(15,23,42,0.12)] flex flex-col h-[550px] items-start pt-[19px] relative rounded-[25px] shrink-0 w-[250px]"
-                        data-node-id="233:3821"
-                        data-name="Container"
-                      >
-                        <div
-                          className="flex-[517_0_0] min-h-px relative rounded-bl-[16px] rounded-br-[16px] w-[236px]"
-                          data-node-id="233:3822"
-                          data-name="Image (02. Print Progress)"
-                        >
-                          <img
-                            alt=""
-                            className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-bl-[16px] rounded-br-[16px] size-full"
-                            src={imgImage02PrintProgress}
-                          />
-                        </div>
-                        <div
-                          className="absolute bg-[#334155] h-[70px] left-[-10px] rounded-[4px] top-[80.4px] w-[5px]"
-                          data-node-id="233:3823"
-                          data-name="Text"
-                        />
-                        <div
-                          className="absolute bg-[#334155] h-[70px] left-[241px] rounded-[4px] top-[80.4px] w-[5px]"
-                          data-node-id="233:3824"
-                          data-name="Text"
-                        />
-                        <div
-                          className="absolute content-stretch flex gap-[8px] h-[19px] items-center justify-center left-0 top-0 w-[236px]"
-                          data-node-id="233:3825"
-                          data-name="Container"
-                        >
-                          <div
-                            className="bg-[#475569] h-[3px] relative rounded-[3px] shrink-0 w-[33px]"
-                            data-node-id="233:3826"
-                            data-name="Italic Text"
-                          />
-                          <div
-                            className="bg-[#263d47] relative rounded-[2px] shrink-0 size-[4px]"
-                            data-node-id="233:3827"
-                            data-name="Bold Text"
-                          />
-                        </div>
-                      </div>
-                      <div
-                        className="content-stretch flex flex-col items-start pt-[12px] relative shrink-0"
-                        data-node-id="233:3828"
-                        data-name="Figcaption:margin"
-                      >
-                        <p
-                          className="[word-break:break-word] font-['Geist:Medium'] font-[550] leading-[20px] relative shrink-0 text-[#0f172a] text-[13px] text-center whitespace-nowrap"
-                          data-node-id="233:3829"
-                        >
-                          02. Print Progress
-                        </p>
-                      </div>
-                    </div>
-                    <div
-                      className="col-3 content-stretch flex flex-col items-center justify-self-stretch relative row-1 self-stretch shrink-0"
-                      data-node-id="233:3830"
-                      data-name="Figure"
-                    >
-                      <div
-                        className="bg-[#101820] border-7 border-[#111827] border-solid content-stretch drop-shadow-[0px_26px_27.5px_rgba(15,23,42,0.2),0px_5px_7px_rgba(15,23,42,0.12)] flex flex-col h-[550px] items-start pt-[19px] relative rounded-[25px] shrink-0 w-[250px]"
-                        data-node-id="233:3831"
-                        data-name="Container"
-                      >
-                        <div
-                          className="flex-[517_0_0] min-h-px relative rounded-bl-[16px] rounded-br-[16px] w-[236px]"
-                          data-node-id="233:3832"
-                          data-name="Image (03. Label Verification)"
-                        >
-                          <img
-                            alt=""
-                            className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-bl-[16px] rounded-br-[16px] size-full"
-                            src={imgImage03LabelVerification}
-                          />
-                        </div>
-                        <div
-                          className="absolute bg-[#334155] h-[70px] left-[-10px] rounded-[4px] top-[80.4px] w-[5px]"
-                          data-node-id="233:3833"
-                          data-name="Text"
-                        />
-                        <div
-                          className="absolute bg-[#334155] h-[70px] left-[241px] rounded-[4px] top-[80.4px] w-[5px]"
-                          data-node-id="233:3834"
-                          data-name="Text"
-                        />
-                        <div
-                          className="absolute content-stretch flex gap-[8px] h-[19px] items-center justify-center left-0 top-0 w-[236px]"
-                          data-node-id="233:3835"
-                          data-name="Container"
-                        >
-                          <div
-                            className="bg-[#475569] h-[3px] relative rounded-[3px] shrink-0 w-[33px]"
-                            data-node-id="233:3836"
-                            data-name="Italic Text"
-                          />
-                          <div
-                            className="bg-[#263d47] relative rounded-[2px] shrink-0 size-[4px]"
-                            data-node-id="233:3837"
-                            data-name="Bold Text"
-                          />
-                        </div>
-                      </div>
-                      <div
-                        className="content-stretch flex flex-col items-start pt-[12px] relative shrink-0"
-                        data-node-id="233:3838"
-                        data-name="Figcaption:margin"
-                      >
-                        <p
-                          className="[word-break:break-word] font-['Geist:Medium'] font-[550] leading-[20px] relative shrink-0 text-[#0f172a] text-[13px] text-center whitespace-nowrap"
-                          data-node-id="233:3839"
-                        >
-                          03. Label Verification
-                        </p>
-                      </div>
-                    </div>
-                    <div
-                      className="col-4 content-stretch flex flex-col items-center justify-self-stretch relative row-1 self-stretch shrink-0"
-                      data-node-id="233:3840"
-                      data-name="Figure"
-                    >
-                      <div
-                        className="bg-[#101820] border-7 border-[#111827] border-solid content-stretch drop-shadow-[0px_26px_27.5px_rgba(15,23,42,0.2),0px_5px_7px_rgba(15,23,42,0.12)] flex flex-col h-[550px] items-start pt-[19px] relative rounded-[25px] shrink-0 w-[250px]"
-                        data-node-id="233:3841"
-                        data-name="Container"
-                      >
-                        <div
-                          className="flex-[517_0_0] min-h-px relative rounded-bl-[16px] rounded-br-[16px] w-[236px]"
-                          data-node-id="233:3842"
-                          data-name="Image (04. Serial Collision)"
-                        >
-                          <img
-                            alt=""
-                            className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-bl-[16px] rounded-br-[16px] size-full"
-                            src={imgImage04SerialCollision}
-                          />
-                        </div>
-                        <div
-                          className="absolute bg-[#334155] h-[70px] left-[-10px] rounded-[4px] top-[80.4px] w-[5px]"
-                          data-node-id="233:3843"
-                          data-name="Text"
-                        />
-                        <div
-                          className="absolute bg-[#334155] h-[70px] left-[241px] rounded-[4px] top-[80.4px] w-[5px]"
-                          data-node-id="233:3844"
-                          data-name="Text"
-                        />
-                        <div
-                          className="absolute content-stretch flex gap-[8px] h-[19px] items-center justify-center left-0 top-0 w-[236px]"
-                          data-node-id="233:3845"
-                          data-name="Container"
-                        >
-                          <div
-                            className="bg-[#475569] h-[3px] relative rounded-[3px] shrink-0 w-[33px]"
-                            data-node-id="233:3846"
-                            data-name="Italic Text"
-                          />
-                          <div
-                            className="bg-[#263d47] relative rounded-[2px] shrink-0 size-[4px]"
-                            data-node-id="233:3847"
-                            data-name="Bold Text"
-                          />
-                        </div>
-                      </div>
-                      <div
-                        className="content-stretch flex flex-col items-start pt-[12px] relative shrink-0"
-                        data-node-id="233:3848"
-                        data-name="Figcaption:margin"
-                      >
-                        <p
-                          className="[word-break:break-word] font-['Geist:Medium'] font-[550] leading-[20px] relative shrink-0 text-[#0f172a] text-[13px] text-center whitespace-nowrap"
-                          data-node-id="233:3849"
-                        >
-                          04. Serial Collision
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <WorkflowScanner screens={preserialScreens} onPreview={setPreview} />
               </div>
               <div
                 className="content-stretch flex flex-col gap-[48px] items-start relative shrink-0 w-full"
@@ -1809,7 +1590,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:SemiBold'] font-[650] leading-[18px] relative shrink-0 text-[#475569] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap"
                         data-node-id="233:3855"
                       >
-                        Interaction Decision
+                        Design decision
                       </p>
                     </div>
                   </div>
@@ -1821,7 +1602,7 @@ export function WarehouseFigma() {
                     <p
                       className="[word-break:break-word] font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] whitespace-nowrap"
                       data-node-id="233:3857"
-                    >{`Separating Label Generation From Physical Verification `}</p>
+                    >Printing and verification are separate states.</p>
                   </div>
                   <div
                     className="[word-break:break-word] content-stretch flex flex-col font-['Geist:Regular'] font-normal gap-[10px] items-start leading-[22px] pt-[15px] relative shrink-0 text-[#64748b] text-[14px] w-full"
@@ -1829,13 +1610,7 @@ export function WarehouseFigma() {
                     data-name="Paragraph"
                   >
                     <p className="relative shrink-0 w-full" data-node-id="233:3859">
-                      Generating a serial label and verifying its physical print are two different
-                      stages.
-                    </p>
-                    <p className="relative shrink-0 w-full" data-node-id="233:3860">
-                      The workflow makes this distinction visible by presenting printing progress
-                      separately from the subsequent verification process. This helps operators
-                      understand which labels have been printed and which have been verified.
+                      The interface separates printing progress from physical label verification, making it clear which stage of the operation has been completed.
                     </p>
                   </div>
                 </div>
@@ -1867,7 +1642,7 @@ export function WarehouseFigma() {
                       >
                         <li className="ms-[calc(var(--list-marker-font-size,0)*1.5*0)]">
                           <span className="leading-[18px] text-[12px]">
-                            Validation and Exception Handling
+                            Handling exceptions
                           </span>
                         </li>
                       </div>
@@ -1908,7 +1683,7 @@ export function WarehouseFigma() {
                             className="[word-break:break-word] font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] whitespace-nowrap"
                             data-node-id="233:3874"
                           >
-                            Making Verification Process Visible
+                            Make incomplete verification visible.
                           </p>
                         </div>
                         <div
@@ -1917,12 +1692,10 @@ export function WarehouseFigma() {
                           data-name="Paragraph"
                         >
                           <p className="relative shrink-0 w-[960px]" data-node-id="233:3876">
-                            The verification interface shows the number of labels scanned and the
-                            serials successfully verified.
+                            Verification counters and scanned serial details make batch progress visible.
                           </p>
                           <p className="relative shrink-0 w-[960px]" data-node-id="233:3877">
-                            This makes the progress of the verification batch visible rather than
-                            treating label generation and verification as a single completed action.
+                            The interface surfaces serial conflicts so operators can identify labels that require attention before completing the operation.
                           </p>
                         </div>
                       </div>
@@ -1982,7 +1755,7 @@ export function WarehouseFigma() {
                     className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[24px] relative shrink-0 text-[#64748b] text-[16px] whitespace-nowrap"
                     data-node-id="233:3887"
                   >
-                    Production-line material replenishment
+                    Scan-driven production-line replenishment.
                   </p>
                 </div>
               </div>
@@ -2039,20 +1812,17 @@ export function WarehouseFigma() {
                       data-name="Paragraph:margin"
                     >
                       <p className="relative shrink-0 w-[980px]" data-node-id="233:3898">
-                        Production operators need to identify the material requiring replenishment
-                        without navigating through lengthy forms or manual data entry.
+                        Operators need to request material replenishment with minimal manual input.
                       </p>
                       <p className="relative shrink-0 w-[980px]" data-node-id="233:3899">
-                        The interface needs to make the scanning action straightforward while
-                        ensuring that a card associated with another work centre is not processed
-                        incorrectly.
+                        Processing a Kanban card assigned to another work centre can create an incorrect replenishment request.
                       </p>
                     </div>
                   </div>
                 </div>
               </div>
               <div
-                className="content-stretch flex flex-col h-[662px] items-start relative shrink-0 w-[1120px]"
+                className="content-stretch flex flex-col items-start relative shrink-0 w-[1120px]"
                 data-node-id="233:3900"
                 data-name="Container"
               >
@@ -2076,205 +1846,11 @@ export function WarehouseFigma() {
                       className="[word-break:break-word] font-['Geist:SemiBold'] font-[650] leading-[18px] relative shrink-0 text-[#475569] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap"
                       data-node-id="233:3904"
                     >
-                      Core Flow Progression
+                      Core workflow
                     </p>
                   </div>
                 </div>
-                <div
-                  className="content-stretch flex flex-col items-start pt-[20px] relative shrink-0 w-full"
-                  data-node-id="233:3905"
-                  data-name="Container:margin"
-                >
-                  <div
-                    className="gap-x-[22px] gap-y-[22px] grid grid-cols-[___358.66px_358.66px_358.66px] grid-rows-[_582px] relative shrink-0 w-full"
-                    data-node-id="233:3906"
-                    data-name="Container"
-                  >
-                    <div
-                      className="col-1 content-stretch flex flex-col items-center justify-self-stretch relative row-1 self-stretch shrink-0"
-                      data-node-id="233:3907"
-                      data-name="Figure"
-                    >
-                      <div
-                        className="bg-[#101820] border-7 border-[#111827] border-solid content-stretch drop-shadow-[0px_26px_27.5px_rgba(15,23,42,0.2),0px_5px_7px_rgba(15,23,42,0.12)] flex flex-col h-[550px] items-start pt-[19px] relative rounded-[25px] shrink-0 w-[250px]"
-                        data-node-id="233:3908"
-                        data-name="Container"
-                      >
-                        <div
-                          className="flex-[517_0_0] min-h-px relative rounded-bl-[16px] rounded-br-[16px] w-[236px]"
-                          data-node-id="233:3909"
-                          data-name="Image (01. Initial Scan Prompt)"
-                        >
-                          <img
-                            alt=""
-                            className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-bl-[16px] rounded-br-[16px] size-full"
-                            src={imgImage01InstantReplenishmentScan}
-                          />
-                        </div>
-                        <div
-                          className="absolute bg-[#334155] h-[70px] left-[-10px] rounded-[4px] top-[80.4px] w-[5px]"
-                          data-node-id="233:3910"
-                          data-name="Text"
-                        />
-                        <div
-                          className="absolute bg-[#334155] h-[70px] left-[241px] rounded-[4px] top-[80.4px] w-[5px]"
-                          data-node-id="233:3911"
-                          data-name="Text"
-                        />
-                        <div
-                          className="absolute content-stretch flex gap-[8px] h-[19px] items-center justify-center left-0 top-0 w-[236px]"
-                          data-node-id="233:3912"
-                          data-name="Container"
-                        >
-                          <div
-                            className="bg-[#475569] h-[3px] relative rounded-[3px] shrink-0 w-[33px]"
-                            data-node-id="233:3913"
-                            data-name="Italic Text"
-                          />
-                          <div
-                            className="bg-[#263d47] relative rounded-[2px] shrink-0 size-[4px]"
-                            data-node-id="233:3914"
-                            data-name="Bold Text"
-                          />
-                        </div>
-                      </div>
-                      <div
-                        className="content-stretch flex flex-col items-start pt-[12px] relative shrink-0"
-                        data-node-id="233:3915"
-                        data-name="Figcaption:margin"
-                      >
-                        <p
-                          className="[word-break:break-word] font-['Geist:Medium'] font-[550] leading-[20px] relative shrink-0 text-[#0f172a] text-[13px] text-center whitespace-nowrap"
-                          data-node-id="233:3916"
-                        >
-                          01. Initial Scan Prompt
-                        </p>
-                      </div>
-                    </div>
-                    <div
-                      className="col-2 content-stretch flex flex-col items-center justify-self-stretch relative row-1 self-stretch shrink-0"
-                      data-node-id="233:3917"
-                      data-name="Figure"
-                    >
-                      <div
-                        className="bg-[#101820] border-7 border-[#111827] border-solid content-stretch drop-shadow-[0px_26px_27.5px_rgba(15,23,42,0.2),0px_5px_7px_rgba(15,23,42,0.12)] flex flex-col h-[550px] items-start pt-[19px] relative rounded-[25px] shrink-0 w-[250px]"
-                        data-node-id="233:3918"
-                        data-name="Container"
-                      >
-                        <div
-                          className="flex-[517_0_0] min-h-px relative rounded-bl-[16px] rounded-br-[16px] w-[236px]"
-                          data-node-id="233:3919"
-                          data-name="Image (02. Empty Success)"
-                        >
-                          <img
-                            alt=""
-                            className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-bl-[16px] rounded-br-[16px] size-full"
-                            src={imgImage02EmptySuccess}
-                          />
-                        </div>
-                        <div
-                          className="absolute bg-[#334155] h-[70px] left-[-10px] rounded-[4px] top-[80.4px] w-[5px]"
-                          data-node-id="233:3920"
-                          data-name="Text"
-                        />
-                        <div
-                          className="absolute bg-[#334155] h-[70px] left-[241px] rounded-[4px] top-[80.4px] w-[5px]"
-                          data-node-id="233:3921"
-                          data-name="Text"
-                        />
-                        <div
-                          className="absolute content-stretch flex gap-[8px] h-[19px] items-center justify-center left-0 top-0 w-[236px]"
-                          data-node-id="233:3922"
-                          data-name="Container"
-                        >
-                          <div
-                            className="bg-[#475569] h-[3px] relative rounded-[3px] shrink-0 w-[33px]"
-                            data-node-id="233:3923"
-                            data-name="Italic Text"
-                          />
-                          <div
-                            className="bg-[#263d47] relative rounded-[2px] shrink-0 size-[4px]"
-                            data-node-id="233:3924"
-                            data-name="Bold Text"
-                          />
-                        </div>
-                      </div>
-                      <div
-                        className="content-stretch flex flex-col items-start pt-[12px] relative shrink-0"
-                        data-node-id="233:3925"
-                        data-name="Figcaption:margin"
-                      >
-                        <p
-                          className="[word-break:break-word] font-['Geist:Medium'] font-[550] leading-[20px] relative shrink-0 text-[#0f172a] text-[13px] text-center whitespace-nowrap"
-                          data-node-id="233:3926"
-                        >
-                          02. Empty Success
-                        </p>
-                      </div>
-                    </div>
-                    <div
-                      className="col-3 content-stretch flex flex-col items-center justify-self-stretch relative row-1 self-stretch shrink-0"
-                      data-node-id="233:3927"
-                      data-name="Figure"
-                    >
-                      <div
-                        className="bg-[#101820] border-7 border-[#111827] border-solid content-stretch drop-shadow-[0px_26px_27.5px_rgba(15,23,42,0.2),0px_5px_7px_rgba(15,23,42,0.12)] flex flex-col h-[550px] items-start pt-[19px] relative rounded-[25px] shrink-0 w-[250px]"
-                        data-node-id="233:3928"
-                        data-name="Container"
-                      >
-                        <div
-                          className="flex-[517_0_0] min-h-px relative rounded-bl-[16px] rounded-br-[16px] w-[236px]"
-                          data-node-id="233:3929"
-                          data-name="Image (03. Wrong Line Exception)"
-                        >
-                          <img
-                            alt=""
-                            className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-bl-[16px] rounded-br-[16px] size-full"
-                            src={imgImage03WrongLineException}
-                          />
-                        </div>
-                        <div
-                          className="absolute bg-[#334155] h-[70px] left-[-10px] rounded-[4px] top-[80.4px] w-[5px]"
-                          data-node-id="233:3930"
-                          data-name="Text"
-                        />
-                        <div
-                          className="absolute bg-[#334155] h-[70px] left-[241px] rounded-[4px] top-[80.4px] w-[5px]"
-                          data-node-id="233:3931"
-                          data-name="Text"
-                        />
-                        <div
-                          className="absolute content-stretch flex gap-[8px] h-[19px] items-center justify-center left-0 top-0 w-[236px]"
-                          data-node-id="233:3932"
-                          data-name="Container"
-                        >
-                          <div
-                            className="bg-[#475569] h-[3px] relative rounded-[3px] shrink-0 w-[33px]"
-                            data-node-id="233:3933"
-                            data-name="Italic Text"
-                          />
-                          <div
-                            className="bg-[#263d47] relative rounded-[2px] shrink-0 size-[4px]"
-                            data-node-id="233:3934"
-                            data-name="Bold Text"
-                          />
-                        </div>
-                      </div>
-                      <div
-                        className="content-stretch flex flex-col items-start pt-[12px] relative shrink-0"
-                        data-node-id="233:3935"
-                        data-name="Figcaption:margin"
-                      >
-                        <p
-                          className="[word-break:break-word] font-['Geist:Medium'] font-[550] leading-[20px] relative shrink-0 text-[#0f172a] text-[13px] text-center whitespace-nowrap"
-                          data-node-id="233:3936"
-                        >
-                          03. Wrong Line Exception
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <WorkflowScanner screens={kanbanScreens} onPreview={setPreview} />
               </div>
               <div
                 className="content-stretch flex flex-col gap-[48px] items-start relative shrink-0 w-full"
@@ -2305,7 +1881,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:SemiBold'] font-[650] leading-[18px] relative shrink-0 text-[#475569] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap"
                         data-node-id="233:3942"
                       >
-                        Interaction Decision
+                        Design decision
                       </p>
                     </div>
                   </div>
@@ -2318,7 +1894,7 @@ export function WarehouseFigma() {
                       className="[word-break:break-word] font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] whitespace-nowrap"
                       data-node-id="233:3944"
                     >
-                      A Scan-first Interaction
+                      The barcode is the input. Validation determines the outcome.
                     </p>
                   </div>
                   <div
@@ -2327,13 +1903,10 @@ export function WarehouseFigma() {
                     data-name="Paragraph"
                   >
                     <p className="relative shrink-0 w-full" data-node-id="233:3946">
-                      The workflow uses barcode scanning as its primary interaction. Rather than
-                      requiring the operator to enter card information manually, the scan supplies
-                      the information needed to identify the Kanban card.
+                      The interface prioritises scanning over manual data entry.
                     </p>
                     <p className="relative shrink-0 w-full" data-node-id="233:3947">
-                      The interface communicates the result through distinct success and error
-                      states, keeping the next action clear.
+                      Distinct confirmation and exception states communicate the result of the operation.
                     </p>
                   </div>
                 </div>
@@ -2380,7 +1953,7 @@ export function WarehouseFigma() {
                       >
                         <li className="ms-[calc(var(--list-marker-font-size,0)*1.5*0)]">
                           <span className="leading-[24px] text-[17px]">
-                            Reinforcing successful barcode scans
+                            Feedback beyond the screen.
                           </span>
                         </li>
                       </div>
@@ -2423,16 +1996,13 @@ export function WarehouseFigma() {
                           className="leading-[22px] relative shrink-0 w-[960px]"
                           data-node-id="233:3960"
                         >
-                          These feedback channels help operators recognise successful barcode
-                          capture without relying exclusively on the application screen.
+                          These reinforce barcode capture without requiring the operator to rely solely on the screen.
                         </p>
                         <p
                           className="leading-[22px] relative shrink-0 w-[960px]"
                           data-node-id="233:3961"
                         >
-                          The application then communicates the operational result through its
-                          interface, distinguishing successful replenishment from validation errors
-                          such as a Kanban card assigned to another work centre.
+                          The application separately communicates whether the replenishment request is valid.
                         </p>
                       </div>
                     </div>
@@ -2507,7 +2077,7 @@ export function WarehouseFigma() {
                             className="[word-break:break-word] font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] whitespace-nowrap"
                             data-node-id="233:3977"
                           >
-                            Preventing Incorrect Work-centre Assignments
+                            A recognised barcode is not necessarily a valid operation.
                           </p>
                         </div>
                         <div
@@ -2516,13 +2086,12 @@ export function WarehouseFigma() {
                           data-name="Paragraph"
                         >
                           <p className="relative shrink-0 w-[960px]" data-node-id="233:3979">
-                            A recognised barcode does not automatically mean that the operation is
-                            valid. The scanned card must also belong to the expected work centre.
+                            The scanned card must belong to the expected work centre.
                           </p>
                           <p
                             className="relative shrink-0 w-[960px]"
                             data-node-id="233:3980"
-                          >{`The wrong-line state makes the discrepancy visible by showing the scanned card's assigned line alongside the current line, with clear next actions.`}</p>
+                          >When a Kanban card belongs to another work centre, the interface displays both the expected and scanned assignments, explains the mismatch and provides a recovery path.</p>
                         </div>
                       </div>
                     </div>
@@ -2568,7 +2137,7 @@ export function WarehouseFigma() {
                       className="relative text-[#0f172a]"
                       data-node-id="233:3988"
                     >
-                      Close Truck Dispatch
+                      Close Truck
                     </p>
                   </div>
                 </div>
@@ -2585,21 +2154,7 @@ export function WarehouseFigma() {
                       className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[24px] relative shrink-0 text-[#475569] text-[16px] whitespace-nowrap"
                       data-node-id="233:3991"
                     >
-                      Outbound Shipment Verification
-                    </p>
-                  </div>
-                  <div
-                    className="[word-break:break-word] content-stretch flex flex-col font-['Geist:Regular'] font-normal gap-[15px] items-start leading-[23px] relative shrink-0 text-[#64748b] text-[15px]"
-                    data-node-id="233:3992"
-                  >
-                    <p className="relative shrink-0 w-[980px]" data-node-id="233:3993">
-                      The Close Truck workflow supports outbound shipment preparation by allowing
-                      dock coordinators to scan loaded pallets, track loading progress and review
-                      shipment information before completing the truck-closing operation.
-                    </p>
-                    <p className="relative shrink-0 w-[980px]" data-node-id="233:3994">
-                      The interface needs to make shipment progress visible while helping operators
-                      identify incorrect pallet assignments before dispatch.
+                      Outbound pallet verification and shipment closure.
                     </p>
                   </div>
                 </div>
@@ -2629,7 +2184,7 @@ export function WarehouseFigma() {
                       className="[word-break:break-word] font-['Geist:SemiBold'] font-[650] leading-[18px] relative shrink-0 text-[#475569] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap"
                       data-node-id="233:3999"
                     >
-                      Operational Context
+                      The operational challenge
                     </p>
                   </div>
                 </div>
@@ -2652,7 +2207,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:SemiBold'] font-semibold leading-[28px] relative shrink-0 text-[#0f172a] text-[20px] whitespace-nowrap"
                         data-node-id="233:4003"
                       >
-                        Keep Shipment Loading Accurate
+                        Keep shipment loading accurate
                       </p>
                     </div>
                     <div
@@ -2661,12 +2216,10 @@ export function WarehouseFigma() {
                       data-name="Paragraph:margin"
                     >
                       <p className="relative shrink-0 w-[980px]" data-node-id="233:4005">
-                        Dock coordinators need to process multiple pallet identifiers during loading
-                        while maintaining an accurate view of the shipment.
+                        Dock coordinators repeatedly scan pallets during loading while ensuring that each pallet belongs to the intended shipment.
                       </p>
                       <p className="relative shrink-0 w-[980px]" data-node-id="233:4006">
-                        The workflow brings together pallet scanning, loading progress, shipment
-                        details and final confirmation within one operational sequence.
+                        The interaction needs to accommodate repetitive scanning without making final shipment closure accidental.
                       </p>
                     </div>
                   </div>
@@ -2697,266 +2250,11 @@ export function WarehouseFigma() {
                       className="[word-break:break-word] font-['Geist:SemiBold'] font-[650] leading-[18px] relative shrink-0 text-[#475569] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap"
                       data-node-id="233:4011"
                     >
-                      Core Flow Progression
+                      Core workflow
                     </p>
                   </div>
                 </div>
-                <div
-                  className="content-stretch flex flex-col items-start pt-[20px] relative shrink-0 w-full"
-                  data-node-id="233:4012"
-                  data-name="Container:margin"
-                >
-                  <div
-                    className="gap-x-[18px] gap-y-[18px] grid grid-cols-[____266.50px_266.50px_266.50px_266.50px] grid-rows-[_582px] relative shrink-0 w-full"
-                    data-node-id="233:4013"
-                    data-name="Container"
-                  >
-                    <div
-                      className="col-1 content-stretch flex flex-col items-center justify-self-stretch relative row-1 self-stretch shrink-0"
-                      data-node-id="233:4014"
-                      data-name="Figure"
-                    >
-                      <div
-                        className="bg-[#101820] border-7 border-[#111827] border-solid content-stretch drop-shadow-[0px_26px_27.5px_rgba(15,23,42,0.2),0px_5px_7px_rgba(15,23,42,0.12)] flex flex-col h-[550px] items-start pt-[19px] relative rounded-[25px] shrink-0 w-[250px]"
-                        data-node-id="233:4015"
-                        data-name="Container"
-                      >
-                        <div
-                          className="flex-[517_0_0] min-h-px relative rounded-bl-[16px] rounded-br-[16px] w-[236px]"
-                          data-node-id="233:4016"
-                          data-name="Image (01. High-Speed Loading)"
-                        >
-                          <img
-                            alt=""
-                            className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-bl-[16px] rounded-br-[16px] size-full"
-                            src={imgImage01HighSpeedLoading}
-                          />
-                        </div>
-                        <div
-                          className="absolute bg-[#334155] h-[70px] left-[-10px] rounded-[4px] top-[80.4px] w-[5px]"
-                          data-node-id="233:4017"
-                          data-name="Text"
-                        />
-                        <div
-                          className="absolute bg-[#334155] h-[70px] left-[241px] rounded-[4px] top-[80.4px] w-[5px]"
-                          data-node-id="233:4018"
-                          data-name="Text"
-                        />
-                        <div
-                          className="absolute content-stretch flex gap-[8px] h-[19px] items-center justify-center left-0 top-0 w-[236px]"
-                          data-node-id="233:4019"
-                          data-name="Container"
-                        >
-                          <div
-                            className="bg-[#475569] h-[3px] relative rounded-[3px] shrink-0 w-[33px]"
-                            data-node-id="233:4020"
-                            data-name="Italic Text"
-                          />
-                          <div
-                            className="bg-[#263d47] relative rounded-[2px] shrink-0 size-[4px]"
-                            data-node-id="233:4021"
-                            data-name="Bold Text"
-                          />
-                        </div>
-                      </div>
-                      <div
-                        className="content-stretch flex flex-col items-start pt-[12px] relative shrink-0"
-                        data-node-id="233:4022"
-                        data-name="Figcaption:margin"
-                      >
-                        <p
-                          className="[word-break:break-word] font-['Geist:Medium'] font-[550] leading-[20px] relative shrink-0 text-[#0f172a] text-[13px] text-center whitespace-nowrap"
-                          data-node-id="233:4023"
-                        >
-                          01. High-Speed Loading
-                        </p>
-                      </div>
-                    </div>
-                    <div
-                      className="col-2 content-stretch flex flex-col items-center justify-self-stretch relative row-1 self-stretch shrink-0"
-                      data-node-id="233:4024"
-                      data-name="Figure"
-                    >
-                      <div
-                        className="bg-[#101820] border-7 border-[#111827] border-solid content-stretch drop-shadow-[0px_26px_27.5px_rgba(15,23,42,0.2),0px_5px_7px_rgba(15,23,42,0.12)] flex flex-col h-[550px] items-start pt-[19px] relative rounded-[25px] shrink-0 w-[250px]"
-                        data-node-id="233:4025"
-                        data-name="Container"
-                      >
-                        <div
-                          className="flex-[517_0_0] min-h-px relative rounded-bl-[16px] rounded-br-[16px] w-[236px]"
-                          data-node-id="233:4026"
-                          data-name="Image (02. Verify Shipment)"
-                        >
-                          <img
-                            alt=""
-                            className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-bl-[16px] rounded-br-[16px] size-full"
-                            src={imgImage02VerifyShipment}
-                          />
-                        </div>
-                        <div
-                          className="absolute bg-[#334155] h-[70px] left-[-10px] rounded-[4px] top-[80.4px] w-[5px]"
-                          data-node-id="233:4027"
-                          data-name="Text"
-                        />
-                        <div
-                          className="absolute bg-[#334155] h-[70px] left-[241px] rounded-[4px] top-[80.4px] w-[5px]"
-                          data-node-id="233:4028"
-                          data-name="Text"
-                        />
-                        <div
-                          className="absolute content-stretch flex gap-[8px] h-[19px] items-center justify-center left-0 top-0 w-[236px]"
-                          data-node-id="233:4029"
-                          data-name="Container"
-                        >
-                          <div
-                            className="bg-[#475569] h-[3px] relative rounded-[3px] shrink-0 w-[33px]"
-                            data-node-id="233:4030"
-                            data-name="Italic Text"
-                          />
-                          <div
-                            className="bg-[#263d47] relative rounded-[2px] shrink-0 size-[4px]"
-                            data-node-id="233:4031"
-                            data-name="Bold Text"
-                          />
-                        </div>
-                      </div>
-                      <div
-                        className="content-stretch flex flex-col items-start pt-[12px] relative shrink-0"
-                        data-node-id="233:4032"
-                        data-name="Figcaption:margin"
-                      >
-                        <p
-                          className="[word-break:break-word] font-['Geist:Medium'] font-[550] leading-[20px] relative shrink-0 text-[#0f172a] text-[13px] text-center whitespace-nowrap"
-                          data-node-id="233:4033"
-                        >
-                          02. Verify Shipment
-                        </p>
-                      </div>
-                    </div>
-                    <div
-                      className="col-3 content-stretch flex flex-col items-center justify-self-stretch relative row-1 self-stretch shrink-0"
-                      data-node-id="233:4034"
-                      data-name="Figure"
-                    >
-                      <div
-                        className="bg-[#101820] border-7 border-[#111827] border-solid content-stretch drop-shadow-[0px_26px_27.5px_rgba(15,23,42,0.2),0px_5px_7px_rgba(15,23,42,0.12)] flex flex-col h-[550px] items-start pt-[19px] relative rounded-[25px] shrink-0 w-[250px]"
-                        data-node-id="233:4035"
-                        data-name="Container"
-                      >
-                        <div
-                          className="flex-[517_0_0] min-h-px relative rounded-bl-[16px] rounded-br-[16px] w-[236px]"
-                          data-node-id="233:4036"
-                          data-name="Image (03. Hold-to-Close Action)"
-                        >
-                          <img
-                            alt=""
-                            className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-bl-[16px] rounded-br-[16px] size-full"
-                            src={imgImage03HoldToCloseAction}
-                          />
-                        </div>
-                        <div
-                          className="absolute bg-[#334155] h-[70px] left-[-10px] rounded-[4px] top-[80.4px] w-[5px]"
-                          data-node-id="233:4037"
-                          data-name="Text"
-                        />
-                        <div
-                          className="absolute bg-[#334155] h-[70px] left-[241px] rounded-[4px] top-[80.4px] w-[5px]"
-                          data-node-id="233:4038"
-                          data-name="Text"
-                        />
-                        <div
-                          className="absolute content-stretch flex gap-[8px] h-[19px] items-center justify-center left-0 top-0 w-[236px]"
-                          data-node-id="233:4039"
-                          data-name="Container"
-                        >
-                          <div
-                            className="bg-[#475569] h-[3px] relative rounded-[3px] shrink-0 w-[33px]"
-                            data-node-id="233:4040"
-                            data-name="Italic Text"
-                          />
-                          <div
-                            className="bg-[#263d47] relative rounded-[2px] shrink-0 size-[4px]"
-                            data-node-id="233:4041"
-                            data-name="Bold Text"
-                          />
-                        </div>
-                      </div>
-                      <div
-                        className="content-stretch flex flex-col items-start pt-[12px] relative shrink-0"
-                        data-node-id="233:4042"
-                        data-name="Figcaption:margin"
-                      >
-                        <p
-                          className="[word-break:break-word] font-['Geist:Medium'] font-[550] leading-[20px] relative shrink-0 text-[#0f172a] text-[13px] text-center whitespace-nowrap"
-                          data-node-id="233:4043"
-                        >
-                          03. Hold-to-Close Action
-                        </p>
-                      </div>
-                    </div>
-                    <div
-                      className="col-4 content-stretch flex flex-col items-center justify-self-stretch relative row-1 self-stretch shrink-0"
-                      data-node-id="233:4044"
-                      data-name="Figure"
-                    >
-                      <div
-                        className="bg-[#101820] border-7 border-[#111827] border-solid content-stretch drop-shadow-[0px_26px_27.5px_rgba(15,23,42,0.2),0px_5px_7px_rgba(15,23,42,0.12)] flex flex-col h-[550px] items-start pt-[19px] relative rounded-[25px] shrink-0 w-[250px]"
-                        data-node-id="233:4045"
-                        data-name="Container"
-                      >
-                        <div
-                          className="flex-[517_0_0] min-h-px relative rounded-bl-[16px] rounded-br-[16px] w-[236px]"
-                          data-node-id="233:4046"
-                          data-name="Image (04. Route Guard Block)"
-                        >
-                          <img
-                            alt=""
-                            className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-bl-[16px] rounded-br-[16px] size-full"
-                            src={imgImage04RouteGuardBlock}
-                          />
-                        </div>
-                        <div
-                          className="absolute bg-[#334155] h-[70px] left-[-10px] rounded-[4px] top-[80.4px] w-[5px]"
-                          data-node-id="233:4047"
-                          data-name="Text"
-                        />
-                        <div
-                          className="absolute bg-[#334155] h-[70px] left-[241px] rounded-[4px] top-[80.4px] w-[5px]"
-                          data-node-id="233:4048"
-                          data-name="Text"
-                        />
-                        <div
-                          className="absolute content-stretch flex gap-[8px] h-[19px] items-center justify-center left-0 top-0 w-[236px]"
-                          data-node-id="233:4049"
-                          data-name="Container"
-                        >
-                          <div
-                            className="bg-[#475569] h-[3px] relative rounded-[3px] shrink-0 w-[33px]"
-                            data-node-id="233:4050"
-                            data-name="Italic Text"
-                          />
-                          <div
-                            className="bg-[#263d47] relative rounded-[2px] shrink-0 size-[4px]"
-                            data-node-id="233:4051"
-                            data-name="Bold Text"
-                          />
-                        </div>
-                      </div>
-                      <div
-                        className="content-stretch flex flex-col items-start pt-[12px] relative shrink-0"
-                        data-node-id="233:4052"
-                        data-name="Figcaption:margin"
-                      >
-                        <p
-                          className="[word-break:break-word] font-['Geist:Medium'] font-[550] leading-[20px] relative shrink-0 text-[#0f172a] text-[13px] text-center whitespace-nowrap"
-                          data-node-id="233:4053"
-                        >
-                          04. Route Guard Block
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <WorkflowScanner screens={closeTruckScreens} onPreview={setPreview} />
               </div>
               <div
                 className="content-stretch flex flex-col gap-[48px] items-start relative shrink-0 w-full"
@@ -2987,7 +2285,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:SemiBold'] font-[650] leading-[18px] relative shrink-0 text-[#475569] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap"
                         data-node-id="233:4059"
                       >
-                        Interaction Decision
+                        Design decision
                       </p>
                     </div>
                   </div>
@@ -2999,7 +2297,7 @@ export function WarehouseFigma() {
                     <p
                       className="[word-break:break-word] font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] whitespace-nowrap"
                       data-node-id="233:4061"
-                    >{`Separating Loading From Shipment Closure `}</p>
+                    >Fast for repetition. Deliberate for commitment.</p>
                   </div>
                   <div
                     className="[word-break:break-word] content-stretch flex flex-col font-['Geist:Regular'] font-normal gap-[10px] items-start leading-[22px] pt-[15px] relative shrink-0 text-[#64748b] text-[14px] w-full"
@@ -3007,13 +2305,10 @@ export function WarehouseFigma() {
                     data-name="Paragraph"
                   >
                     <p className="relative shrink-0 w-full" data-node-id="233:4063">
-                      Pallet scanning is a repeated operational action, so the interface keeps the
-                      scanning and progress-tracking sequence straightforward.
+                      Pallet scanning supports repeated interactions, while shipment closure uses a press-and-hold confirmation.
                     </p>
                     <p className="relative shrink-0 w-full" data-node-id="233:4064">
-                      Truck closure is a separate, consequential action. The press-and-hold
-                      interaction introduces a deliberate confirmation step before the operation is
-                      completed.
+                      The hold adds a deliberate confirmation step before the shipment closes.
                     </p>
                   </div>
                 </div>
@@ -3079,7 +2374,7 @@ export function WarehouseFigma() {
                           className="[word-break:break-word] font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] whitespace-nowrap"
                           data-node-id="233:4079"
                         >
-                          Checking Pallet-to-dock Assignments
+                          Make assignment conflicts actionable.
                         </p>
                       </div>
                       <div
@@ -3094,7 +2389,7 @@ export function WarehouseFigma() {
                         <p
                           className="relative shrink-0 w-[960px]"
                           data-node-id="233:4082"
-                        >{`When an LPN is assigned to another dock, the interface identifies both the pallet's assigned destination and the current dock. It prevents the incorrect assignment from proceeding and offers clear recovery actions.`}</p>
+                        >When a pallet belongs to another dock, the interface displays its assigned destination alongside the current dock, blocks the incorrect operation and communicates the available next steps.</p>
                       </div>
                     </div>
                   </div>
@@ -3126,7 +2421,7 @@ export function WarehouseFigma() {
                   className="[word-break:break-word] font-['Geist:SemiBold'] font-[650] leading-[42px] relative shrink-0 text-[#0f172a] text-[32px] tracking-[-0.64px] whitespace-nowrap"
                   data-node-id="233:4087"
                 >
-                  Shared Interaction Patterns Across Workflows
+                  Shared interaction patterns
                 </p>
               </div>
               <div
@@ -3135,13 +2430,10 @@ export function WarehouseFigma() {
                 data-name="Paragraph:margin"
               >
                 <p className="relative shrink-0 w-full" data-node-id="233:4089">
-                  Although the three workflows support different warehouse operations, they share a
-                  set of interaction principles that help operators understand system responses,
-                  identify issues and move through tasks consistently.
+                  Different operations. Consistent system behaviour.
                 </p>
                 <p className="relative shrink-0 w-full" data-node-id="233:4090">
-                  Rather than treating each screen as an isolated design, I applied recurring
-                  patterns for barcode scanning, validation, error communication and recovery.
+                  Across the workflows, I applied recurring interaction patterns to support consistent feedback, validation and recovery.
                 </p>
               </div>
               <div
@@ -3173,7 +2465,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:SemiBold'] font-[650] leading-[16.5px] relative shrink-0 text-[#475569] text-[11px] tracking-[1.1px] uppercase whitespace-nowrap"
                         data-node-id="233:4096"
                       >
-                        Scan-First Template
+                        Scan-first interaction
                       </p>
                     </div>
                     <div
@@ -3197,9 +2489,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[21px] relative shrink-0 text-[#64748b] text-[14px] w-[494px]"
                         data-node-id="233:4100"
                       >
-                        Barcode scanning is a recurring interaction across the workflows. Instead of
-                        asking operators to manually enter identifiers, the interfaces use scanning
-                        as the primary way to capture material, pallet and serial information.
+                        Use barcode capture as the primary input for operational identifiers.
                       </p>
                     </div>
                   </div>
@@ -3222,7 +2512,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:SemiBold'] font-[650] leading-[16.5px] relative shrink-0 text-[#475569] text-[11px] tracking-[1.1px] uppercase whitespace-nowrap"
                         data-node-id="233:4104"
                       >
-                        Clear Validation States
+                        Validation states
                       </p>
                     </div>
                     <div
@@ -3246,9 +2536,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[21px] relative shrink-0 text-[#64748b] text-[14px] w-[494px]"
                         data-node-id="233:4108"
                       >
-                        A successful scan does not always mean the scanned item is valid for the
-                        current operation. The application needs to communicate the difference
-                        between barcode capture and business-rule validation.
+                        Distinguish successful barcode capture from successful operational completion.
                       </p>
                     </div>
                   </div>
@@ -3270,7 +2558,7 @@ export function WarehouseFigma() {
                       <p
                         className="[word-break:break-word] font-['Geist:SemiBold'] font-[650] leading-[16.5px] relative shrink-0 text-[#475569] text-[11px] tracking-[1.1px] uppercase whitespace-nowrap"
                         data-node-id="233:4112"
-                      >{`Prevention & Recovery`}</p>
+                      >Prevention and recovery</p>
                     </div>
                     <div
                       className="content-stretch flex flex-col h-[42px] items-start pt-[16px] relative shrink-0 w-[494px]"
@@ -3293,9 +2581,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[21px] relative shrink-0 text-[#64748b] text-[14px] w-[494px]"
                         data-node-id="233:4116"
                       >
-                        When an operation encounters a validation issue, the interface should
-                        explain what went wrong and provide an appropriate next step wherever the
-                        workflow supports one.
+                        Identify conflicting information and communicate the appropriate next action.
                       </p>
                     </div>
                   </div>
@@ -3318,7 +2604,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:SemiBold'] font-[650] leading-[16.5px] relative shrink-0 text-[#475569] text-[11px] tracking-[1.1px] uppercase whitespace-nowrap"
                         data-node-id="233:4120"
                       >
-                        Consistent Visual Severity
+                        Visual severity
                       </p>
                     </div>
                     <div
@@ -3342,8 +2628,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[21px] relative shrink-0 text-[#64748b] text-[14px] w-[494px]"
                         data-node-id="233:4124"
                       >
-                        Status colours and visual treatments help operators distinguish between
-                        different system responses.
+                        Use consistent status treatments to distinguish confirmations, warnings and blocked operations.
                       </p>
                     </div>
                   </div>
@@ -3380,13 +2665,13 @@ export function WarehouseFigma() {
                     className="absolute font-[650] leading-[18px] left-0 text-[#2563eb] text-[14px] top-0 tracking-[2.8px]"
                     data-node-id="233:4130"
                   >
-                    SYSTEM SCOPE
+                    Beyond the featured workflows
                   </p>
                   <p
                     className="absolute font-semibold leading-[16px] left-[155.08px] text-[#475569] text-[12px] top-[2px] tracking-[1.5px]"
                     data-node-id="233:4131"
                   >
-                    5 Other Designed Workflows
+                    Eight workflows within one operational system.
                   </p>
                 </div>
               </div>
@@ -3437,7 +2722,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[#64748b] text-[14px] w-[173px]"
                         data-node-id="233:4140"
                       >
-                        Reintroducing quarantined assembly pieces into raw stock bins.
+                        Returning components to usable inventory.
                       </p>
                     </div>
                   </div>
@@ -3478,7 +2763,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[#64748b] text-[14px] w-[173px]"
                         data-node-id="233:4147"
                       >
-                        Direct storage relocations from docking bays to long-term holds.
+                        Relocating materials into warehouse storage.
                       </p>
                     </div>
                   </div>
@@ -3519,7 +2804,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[#64748b] text-[14px] w-[173px]"
                         data-node-id="233:4154"
                       >
-                        Closing out dispatch waves to verify pallet completeness.
+                        Verifying and completing picking operations.
                       </p>
                     </div>
                   </div>
@@ -3560,7 +2845,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[#64748b] text-[14px] w-[173px]"
                         data-node-id="233:4161"
                       >
-                        Direct inter-station relocations with active barcode routing.
+                        Managing material transfers between stations.
                       </p>
                     </div>
                   </div>
@@ -3601,7 +2886,7 @@ export function WarehouseFigma() {
                         className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[20px] relative shrink-0 text-[#64748b] text-[14px] w-[173px]"
                         data-node-id="233:4168"
                       >
-                        Instant one-scan relocation for rapid line adjustments.
+                        Supporting scan-driven inventory relocation.
                       </p>
                     </div>
                   </div>
@@ -3638,21 +2923,20 @@ export function WarehouseFigma() {
                     className="relative shrink-0 text-[#0f172a] w-full"
                     data-node-id="233:4175"
                   >
-                    Extending the design system with variables and tokens
+                    Extending the design system
                   </p>
                 </div>
                 <p
                   className="font-['Geist:SemiBold'] font-semibold leading-[24px] min-w-full relative shrink-0 text-[#475569] text-[17px] w-[min-content]"
                   data-node-id="233:4176"
                 >
-                  Making an existing design system easier to maintain
+                  From individual styles to reusable design values.
                 </p>
                 <p
                   className="font-['Geist:Regular'] font-normal leading-[23px] min-w-full relative shrink-0 text-[#64748b] text-[15px] w-[min-content]"
                   data-node-id="233:4177"
                 >
-                  The project already had an established design system with reusable visual styles.
-                  However, these styles were not organised using Figma variables.
+                  The existing design system provided reusable components and visual styles, but shared design values were not yet organised through Figma variables.
                 </p>
                 <p
                   className="font-['Geist:Regular'] font-normal leading-[23px] min-w-full relative shrink-0 text-[#64748b] text-[15px] w-[min-content]"
@@ -3665,8 +2949,7 @@ export function WarehouseFigma() {
                   className="font-['Geist:Regular'] font-normal leading-[23px] min-w-full relative shrink-0 text-[#64748b] text-[15px] w-[min-content]"
                   data-node-id="233:4179"
                 >
-                  I introduced reusable Figma variables across the wider design system, covering
-                  colours, spacing, typography, border radius and visual effects such as shadows.
+                  I introduced variables and tokens to extend the system without replacing its established visual language.
                 </p>
               </div>
               <div
@@ -3716,7 +2999,7 @@ export function WarehouseFigma() {
                   className="font-['Geist:SemiBold'] font-semibold leading-[24px] min-w-full relative shrink-0 text-[#0f172a] text-[17px] w-[min-content]"
                   data-node-id="233:4187"
                 >
-                  Introducing variables across key design properties
+                  Design properties covered
                 </p>
                 <p
                   className="font-['Geist:Regular'] font-normal leading-[23px] min-w-full relative shrink-0 text-[#475569] text-[15px] w-[min-content]"
@@ -3765,7 +3048,7 @@ export function WarehouseFigma() {
                       className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#64748b] text-[15px] w-full"
                       data-node-id="233:4195"
                     >
-                      Consistent spacing values used across layouts and components.
+                      Padding, gaps and layout values.
                     </p>
                     <p
                       className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#64748b] text-[15px] w-full"
@@ -3795,7 +3078,7 @@ export function WarehouseFigma() {
                       className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#64748b] text-[15px] w-full"
                       data-node-id="233:4200"
                     >
-                      Reusable text-related values supporting the existing typography system.
+                      Reusable text-related values.
                     </p>
                   </div>
                   <div
@@ -3813,7 +3096,7 @@ export function WarehouseFigma() {
                       className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#64748b] text-[15px] w-full"
                       data-node-id="233:4203"
                     >
-                      Reusable corner-radius values for interface elements and components.
+                      Consistent component geometry.
                     </p>
                   </div>
                   <div
@@ -3831,7 +3114,7 @@ export function WarehouseFigma() {
                       className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#64748b] text-[15px] w-full"
                       data-node-id="233:4206"
                     >
-                      Reusable shadow and visual-effect values used across the interface.
+                      Reusable shadow and effect values.
                     </p>
                   </div>
                 </div>
@@ -3864,8 +3147,7 @@ export function WarehouseFigma() {
                   className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
                   data-node-id="233:4211"
                 >
-                  With commonly used design values organised as variables, updates could be managed
-                  centrally rather than requiring individual changes across multiple elements.
+                  Shared properties could be managed through reusable values, providing a more maintainable foundation for components and workflows.
                 </p>
                 <p
                   className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
@@ -3906,8 +3188,7 @@ export function WarehouseFigma() {
                   className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[23px] min-w-full relative shrink-0 text-[#475569] text-[15px] w-[min-content]"
                   data-node-id="233:4216"
                 >
-                  The screenshots below show how the variables were introduced into the existing
-                  design system:
+                  Variable collections, token organisation and components using shared values.
                 </p>
                 <div
                   className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[0] min-w-full relative shrink-0 text-[#475569] text-[15px] w-[min-content]"
@@ -3969,7 +3250,7 @@ export function WarehouseFigma() {
                   className="font-['Geist:SemiBold'] font-semibold leading-[24px] min-w-full relative shrink-0 text-[#475569] text-[17px] w-[min-content]"
                   data-node-id="233:4226"
                 >
-                  Taking designs beyond the Figma file
+                  From documented requirements to working interfaces.
                 </p>
                 <p
                   className="font-['Geist:Regular'] font-normal leading-[23px] min-w-full relative shrink-0 text-[#64748b] text-[15px] w-[min-content]"
@@ -4013,8 +3294,7 @@ export function WarehouseFigma() {
                     className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
                     data-node-id="233:4233"
                   >
-                    I worked directly with client stakeholders to understand how the application was
-                    expected to support warehouse operations.
+                    I worked directly with client stakeholders to clarify operational expectations, required information and exception scenarios.
                   </p>
                   <p
                     className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
@@ -4052,8 +3332,7 @@ export function WarehouseFigma() {
                     className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
                     data-node-id="233:4239"
                   >
-                    This included communicating screen states, scanning interactions, validation
-                    behaviour and the information that needed to be presented during each workflow.
+                    I communicated screen states, scanning interactions, validation behaviour and recovery paths to support implementation.
                   </p>
                 </div>
               </div>
@@ -4078,8 +3357,7 @@ export function WarehouseFigma() {
                   className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
                   data-node-id="233:4243"
                 >
-                  The screens I designed for the assigned workflows were implemented in the client
-                  application.
+                  The interfaces I designed were subsequently implemented in the client's warehouse management application.
                 </p>
                 <p
                   className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
@@ -4187,14 +3465,13 @@ export function WarehouseFigma() {
                       className="font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] w-full"
                       data-node-id="233:4261"
                     >
-                      Designed operational workflows
+                      8 operational workflows
                     </p>
                     <p
                       className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
                       data-node-id="233:4262"
                     >
-                      Designed interfaces across assigned warehouse workflows, including Kanban
-                      replenishment, Close Truck dispatch and Preserial Stock Creation.
+                      Designed interfaces across inventory, replenishment, movement and dispatch operations.
                     </p>
                   </div>
                   <div
@@ -4206,12 +3483,12 @@ export function WarehouseFigma() {
                       className="font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] w-full"
                       data-node-id="233:4264"
                     >
-                      Implemented in the client product
+                      Implemented application
                     </p>
                     <p
                       className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
                       data-node-id="233:4265"
-                    >{`The screens I designed were implemented as part of the client's warehouse management application.`}</p>
+                    >Delivered designs for use in the client's warehouse management product.</p>
                   </div>
                 </div>
                 <div
@@ -4228,15 +3505,13 @@ export function WarehouseFigma() {
                       className="font-['Geist:SemiBold'] font-semibold leading-[24px] relative shrink-0 text-[#0f172a] text-[17px] w-full"
                       data-node-id="233:4268"
                     >
-                      Extended the existing design system
+                      Extended design system
                     </p>
                     <p
                       className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
                       data-node-id="233:4269"
                     >
-                      Introduced reusable Figma variables across colours, spacing, typography,
-                      border radius and visual effects, extending the existing design system and
-                      making shared styles easier to maintain.
+                      Introduced reusable variables and tokens within the existing design foundations.
                     </p>
                   </div>
                   <div
@@ -4270,20 +3545,19 @@ export function WarehouseFigma() {
                   className="font-['Geist:SemiBold'] font-[650] leading-[18px] min-w-full relative shrink-0 text-[#2563eb] text-[12px] tracking-[0.96px] uppercase w-[min-content]"
                   data-node-id="233:4274"
                 >
-                  02 — What I learned
+                  Reflection
                 </p>
                 <p
                   className="font-['Geist:SemiBold'] font-semibold leading-[24px] min-w-full relative shrink-0 text-[#0f172a] text-[17px] w-[min-content]"
                   data-node-id="233:4275"
                 >
-                  Designing for operational environments requires more than visual clarity
+                  Designing for operations means designing for consequences.
                 </p>
                 <p
                   className="font-['Geist:Regular'] font-normal leading-[23px] min-w-full relative shrink-0 text-[#475569] text-[15px] w-[min-content]"
                   data-node-id="233:4276"
                 >
-                  This project strengthened my understanding of the considerations involved in
-                  designing interfaces for warehouse operations.
+                  The most important distinction I took away from this project is that a successful interaction does not always mean a successful operation.
                 </p>
                 <p
                   className="font-['Geist:Regular'] font-normal leading-[23px] min-w-full relative shrink-0 text-[#475569] text-[15px] w-[min-content]"
@@ -4326,9 +3600,7 @@ export function WarehouseFigma() {
                     className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
                     data-node-id="233:4283"
                   >
-                    In scan-driven workflows, confirming that a barcode was captured is different
-                    from confirming that the operation was valid. Both device feedback and
-                    application-level responses play important roles.
+                    A barcode can be captured correctly while the associated business operation remains invalid.
                   </p>
                 </div>
                 <div
@@ -4385,7 +3657,7 @@ export function WarehouseFigma() {
                 <p
                   className="font-['Geist:Regular'] font-normal leading-[23px] relative shrink-0 text-[#475569] text-[15px] w-full"
                   data-node-id="233:4292"
-                >{`This experience reinforced an important part of my approach to enterprise UX: designing for operational clarity means understanding the task, communicating system behaviour and considering what happens when things don't go as expected.`}</p>
+                >Designing for these differences requires understanding what happens beyond the screen and communicating it clearly when the system responds.</p>
               </div>
             </div>
           </div>

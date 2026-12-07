@@ -40,8 +40,8 @@ const pageMetadata: Record<string, PageMetadata> = {
     canonicalPath: routes.enterpriseBanking,
   },
   [routes.warehouseOperations]: {
-    title: 'Warehouse & Inventory UX Case Study | NivethUX',
-    description: 'Explore Nivethitha’s warehouse UX design for material movement: scan-first workflows, error recovery, and rugged Zebra handhelds for factory teams.',
+    title: 'Warehouse Management & Operations | NivethUX',
+    description: 'Explore scan-driven UX for inventory preparation, production replenishment and outbound dispatch on Zebra handhelds.',
     canonicalPath: routes.warehouseOperations,
   },
   [routes.fieldQualityTest]: {
